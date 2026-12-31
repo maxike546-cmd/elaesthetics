@@ -1,110 +1,5611 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>El Aesthetics NG</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://js.paystack.co/v1/inline.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--pink:#f29ab6;--deep:#e0719a;--cream:#fff8f3;--lav:#e9defa;--ink:#3b2a2f;--card:#fff}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Poppins',system-ui,sans-serif;background:linear-gradient(180deg,var(--cream),#fdeef4);color:var(--ink);min-height:100vh}
-button{font-family:inherit;cursor:pointer;border:0}
-input,select,textarea{font-family:inherit;width:100%;padding:11px 13px;border:1.5px solid #f3d3df;border-radius:14px;background:#fff;font-size:14px;margin-bottom:10px;color:var(--ink)}
-.btn{background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600}
-.btn.pink{background:var(--pink)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #f3d3df}.btn.block{width:100%;padding:13px;margin-top:8px}
 
-header{position:sticky;top:0;z-index:20;background:rgba(255,248,243,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #f6dbe5}
-.logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffe1ea,#e9defa);display:grid;place-items:center;font-family:Georgia,serif;color:var(--deep);font-weight:700}
-header h1{font-size:16px;font-weight:600}
-.bag{position:relative;background:none;font-size:24px}.bag b{position:absolute;top:-4px;right:-6px;background:var(--pink);color:#fff;font-size:11px;border-radius:999px;padding:1px 6px}
-.hero{margin:14px;padding:30px 18px;border-radius:24px;text-align:center;background:linear-gradient(135deg,#fde4ee,#e9defa)}
-.hero h2{font-size:26px;line-height:1.25}.hero p{margin:8px 0 16px;font-size:13px;opacity:.75}
-.search{margin:0 14px}.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;scrollbar-width:none}
-.pill{white-space:nowrap;background:#fff;border:1.5px solid #f3d3df;border-radius:999px;padding:7px 14px;font-size:12.5px}.pill.on{background:var(--pink);color:#fff;border-color:var(--pink)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 14px 90px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);max-width:1000px;margin:auto}}
-.card{background:var(--card);border-radius:20px;padding:10px;box-shadow:0 6px 18px rgba(224,113,154,.12);display:flex;flex-direction:column}
-.ph{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#ffe9f1,#efe6fb);display:grid;place-items:center;font-size:44px;overflow:hidden;position:relative}
-.ph img{width:100%;height:100%;object-fit:cover}.sold{position:absolute;inset:0;background:rgba(255,255,255,.7);display:grid;place-items:center;font-weight:600;font-size:13px}
-.card h3{font-size:13px;font-weight:500;margin:8px 2px 4px;min-height:34px}.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
-.price{font-weight:700;font-size:14px}.add{background:var(--ink);color:#fff;border-radius:999px;padding:7px 11px;font-size:11.5px}.add:disabled{opacity:.4}
-.sw{display:flex;gap:4px;margin:0 2px 6px}.sw i{width:11px;height:11px;border-radius:50%;border:1px solid #0002}
-.over{position:fixed;inset:0;background:#0006;z-index:40;display:none}.over.on{display:block}
-.drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--cream);z-index:50;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
-.drawer.on{transform:none}.dh{padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:600}.db{flex:1;overflow:auto;padding:0 16px 16px}
-.item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin-bottom:8px;font-size:13px}.item .t{flex:1}
-.qty{display:flex;gap:8px;align-items:center}.qty button{width:26px;height:26px;border-radius:50%;background:#fde4ee}
-.sum{padding:14px 16px;border-top:1px solid #f6dbe5;background:#fff}.tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
-.note{font-size:12px;background:#fff;border-radius:12px;padding:10px;margin:6px 0;line-height:1.5}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:99;display:none}
-footer{text-align:center;padding:20px;font-size:12px;opacity:.6}footer a{color:inherit}
-</style></head><body>
-<header><div style="display:flex;gap:10px;align-items:center"><div class="logo">EA</div><h1>El Aesthetics NG</h1></div><button class="bag" onclick="openCart()">🛍️<b id="cnt">0</b></button></header>
-<section class="hero"><h2>Cute things.<br>Pretty moments. ♡</h2><p>Fashion, jewelry, beauty &amp; aesthetic finds delivered to you.</p><button class="btn pink" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop New Arrivals →</button></section>
-<div class="search" id="shop"><input id="q" placeholder="🔍  Search products" oninput="render()"></div>
-<div class="cats" id="cats"></div><div class="grid" id="grid"></div>
-<footer>© El Aesthetics NG · <a href="admin.html">Admin</a></footer>
-<div class="over" id="over" onclick="closeCart()"></div>
-<aside class="drawer" id="drawer"><div class="dh"><span id="dtitle">Your cart</span><button class="btn ghost" onclick="closeCart()">✕</button></div>
-<div class="db" id="db"></div><div class="sum" id="sum"></div></aside><div class="toast" id="toast"></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="El Aesthetics NG — beautiful aesthetic finds for everyday life.">
+
+    <title>El Aesthetics NG</title>
+<meta name="claude:search" content="Preview of the El Aesthetics NG online shop. Visitors browse categories and products, search, fill a shopping bag and send an order.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+/* =========================================
+   EL AESTHETICS NG
+   MAIN STYLES
+========================================= */
+
+:root {
+
+    --background: #f7fbff;
+    --surface: #ffffff;
+    --soft: #eaf5fd;
+
+    --primary: #2b76b8;
+    --primary-dark: #1d5a91;
+
+    --text: #1f2e3b;
+    --muted: #5f7282;
+
+    --border: #d8e8f4;
+
+    --shadow:
+        0 15px 45px rgba(40, 90, 130, 0.10);
+
+    --radius: 22px;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+
+    line-height: 1.6;
+
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   LOADING
+========================================= */
+
+.loading-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: var(--background);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+
+    transition:
+        opacity 0.5s,
+        visibility 0.5s;
+}
+
+
+.loading-screen.hidden {
+
+    opacity: 0;
+
+    visibility: hidden;
+}
+
+
+.loading-logo {
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    margin-bottom: 15px;
+
+    animation: pulse 1.2s infinite;
+}
+
+
+.loading-screen h2 {
+    font-size: 24px;
+}
+
+
+.loading-screen p {
+    color: var(--muted);
+}
+
+
+@keyframes pulse {
+
+    50% {
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 18px 6%;
+
+    background:
+        rgba(255, 255, 255, 0.92);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.logo > span {
+
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-weight: 800;
+}
+
+
+.logo h1 {
+
+    font-size: 18px;
+}
+
+
+.logo small {
+
+    color: var(--primary);
+
+    font-weight: bold;
+}
+
+
+nav {
+
+    display: flex;
+
+    gap: 30px;
+}
+
+
+nav a {
+
+    color: var(--muted);
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+
+nav a:hover {
+    color: var(--primary);
+}
+
+
+.header-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.icon-button,
+.cart-button,
+.menu-button {
+
+    border: 0;
+
+    background: var(--soft);
+
+    color: var(--text);
+
+    border-radius: 12px;
+
+    min-width: 42px;
+    min-height: 42px;
+
+    display: grid;
+    place-items: center;
+}
+
+
+.cart-button {
+
+    position: relative;
+}
+
+
+#cartCount {
+
+    position: absolute;
+
+    top: -5px;
+    right: -5px;
+
+    width: 21px;
+    height: 21px;
+
+    border-radius: 50%;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-size: 11px;
+
+    display: grid;
+    place-items: center;
+}
+
+
+.menu-button {
+    display: none;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+
+    min-height: 650px;
+
+    padding: 80px 8%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 50px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            #d9efff,
+            transparent 35%
+        );
+}
+
+
+.eyebrow {
+
+    color: var(--primary);
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    font-weight: 800;
+
+    margin-bottom: 12px;
+}
+
+
+.hero h2 {
+
+    font-size:
+        clamp(45px, 6vw, 78px);
+
+    line-height: 1;
+
+    margin-bottom: 25px;
+}
+
+
+.hero h2 span {
+    color: var(--primary);
+    display: block;
+}
+
+
+.hero-text {
+
+    max-width: 580px;
+
+    color: var(--muted);
+
+    font-size: 17px;
+
+    margin-bottom: 30px;
+}
+
+
+.hero-buttons {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+
+.primary-button,
+.secondary-button {
+
+    padding: 14px 23px;
+
+    border-radius: 12px;
+
+    font-weight: 700;
+}
+
+
+.primary-button {
+
+    background: var(--primary);
+
+    color: white;
+}
+
+
+.secondary-button {
+
+    background: white;
+
+    border: 1px solid var(--border);
+}
+
+
+.hero-decoration {
+
+    position: relative;
+
+    min-height: 420px;
+}
+
+
+.hero-card {
+
+    position: absolute;
+
+    width: 180px;
+    height: 220px;
+
+    border-radius: 35px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 75px;
+
+    background: white;
+
+    box-shadow: var(--shadow);
+}
+
+
+.card-one {
+
+    left: 8%;
+
+    top: 30px;
+
+    transform: rotate(-8deg);
+}
+
+
+.card-two {
+
+    right: 8%;
+
+    top: 100px;
+
+    transform: rotate(8deg);
+
+    background: #eaf5fd;
+}
+
+
+.card-three {
+
+    left: 28%;
+
+    bottom: 10px;
+
+    transform: rotate(4deg);
+}
+
+
+.hero-circle {
+
+    position: absolute;
+
+    top: 15px;
+    right: 10%;
+
+    font-size: 35px;
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.section {
+
+    padding: 90px 6%;
+}
+
+
+.section-heading {
+
+    text-align: center;
+
+    max-width: 650px;
+
+    margin:
+        0 auto 40px;
+}
+
+
+.section-heading h2 {
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+}
+
+
+.section-heading > p:last-child {
+
+    color: var(--muted);
+}
+
+
+/* =========================================
+   CATEGORIES
+========================================= */
+
+.category-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, 1fr);
+
+    gap: 15px;
+
+    max-width: 1300px;
+
+    margin: auto;
+}
+
+
+.category-card {
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    border-radius: var(--radius);
+
+    padding: 25px 12px;
+
+    transition: 0.25s;
+
+    color: var(--text);
+}
+
+
+.category-card:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--primary);
+
+    box-shadow: var(--shadow);
+}
+
+
+.category-card span {
+
+    font-size: 40px;
+
+    display: block;
+
+    margin-bottom: 10px;
+}
+
+
+.category-card h3 {
+
+    font-size: 16px;
+}
+
+
+.category-card p {
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   SHOP
+========================================= */
+
+.shop-section {
+    background: #fcfeff;
+}
+
+
+.shop-tools {
+
+    max-width: 1300px;
+
+    margin: 0 auto 35px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+}
+
+
+.search-box {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 0 15px;
+
+    width: min(100%, 340px);
+}
+
+
+.search-box input {
+
+    border: 0;
+
+    outline: 0;
+
+    width: 100%;
+
+    padding: 13px;
+
+    background: transparent;
+}
+
+
+.filters {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+
+.filter {
+
+    border: 1px solid var(--border);
+
+    background: white;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    color: var(--muted);
+}
+
+
+.filter.active {
+
+    background: var(--primary);
+
+    color: white;
+
+    border-color: var(--primary);
+}
+
+
+/* =========================================
+   PRODUCTS
+========================================= */
+
+.product-grid {
+
+    max-width: 1300px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 22px;
+}
+
+
+.product-card {
+
+    background: var(--surface);
+
+    border:
+        1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    transition: 0.25s;
+}
+
+
+.product-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: var(--shadow);
+}
+
+
+.product-image {
+
+    height: 270px;
+
+    background: var(--soft);
+
+    display: grid;
+
+    place-items: center;
+
+    overflow: hidden;
+}
+
+
+.product-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+.product-image span {
+
+    font-size: 65px;
+}
+
+
+.product-info {
+
+    padding: 18px;
+}
+
+
+.product-category {
+
+    color: var(--primary);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+
+.product-name {
+
+    margin: 5px 0 14px;
+
+    font-size: 19px;
+}
+
+
+/* =========================================
+   OPTIONS
+========================================= */
+
+.product-option {
+
+    margin-bottom: 14px;
+}
+
+
+.option-title {
+
+    display: block;
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-bottom: 8px;
+}
+
+
+.option-title strong {
+    color: var(--text);
+}
+
+
+.color-options,
+.size-options {
+
+    display: flex;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+}
+
+
+.color-swatch {
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    border: 2px solid white;
+
+    outline:
+        1px solid var(--border);
+}
+
+
+.color-swatch.selected {
+
+    outline:
+        2px solid var(--primary);
+
+    transform: scale(1.08);
+}
+
+
+.color-label {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    margin-right: 8px;
+}
+
+
+.size-button {
+
+    padding: 7px 11px;
+
+    background: white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+}
+
+
+.size-button.selected {
+
+    background: var(--primary);
+
+    color: white;
+
+    border-color: var(--primary);
+}
+
+
+.product-bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+
+.product-price {
+
+    font-size: 18px;
+}
+
+
+.add-button {
+
+    border: 0;
+
+    background: var(--text);
+
+    color: white;
+
+    border-radius: 10px;
+
+    padding: 10px 13px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* SHEIN-style add button fix for dark mode */
+body.dark .add-button{background:#2b76b8!important;color:#fff!important}
+body.dark .add-button:active{background:#1d5a91!important}
+
+.add-button:hover {
+    background: var(--primary);
+}
+
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-section {
+
+    padding: 100px 8%;
+
+    background: var(--soft);
+}
+
+
+.about-content {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+
+.about-content h2 {
+
+    font-size: 42px;
+
+    line-height: 1.15;
+
+    margin-bottom: 20px;
+}
+
+
+.about-content > p:not(.eyebrow) {
+
+    color: var(--muted);
+
+    margin-bottom: 25px;
+}
+
+
+.social-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+.social-buttons a {
+
+    padding: 12px 18px;
+
+    border-radius: 12px;
+
+    font-weight: 700;
+}
+
+
+.whatsapp-link {
+    background: #25d366;
+    color: white;
+}
+
+
+.tiktok-link {
+    background: #111;
+    color: white;
+}
+
+
+/* =========================================
+   CART
+========================================= */
+
+.cart-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.35);
+
+    z-index: 1998;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: 0.3s;
+}
+
+
+.cart-overlay.show {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+.cart-sidebar {
+
+    position: fixed;
+
+    right: -460px;
+
+    top: 0;
+
+    height: 100vh;
+
+    width: min(440px, 94vw);
+
+    background: white;
+
+    z-index: 1999;
+
+    box-shadow:
+        -10px 0 40px rgba(0,0,0,0.15);
+
+    transition: right 0.35s;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+
+.cart-header {
+
+    padding: 25px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+
+.cart-header h2 {
+    font-size: 25px;
+}
+
+
+.close-button {
+
+    border: 0;
+
+    background: var(--soft);
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    font-size: 25px;
+}
+
+
+.cart-items {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 20px;
+}
+
+
+.empty-cart {
+
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 70px 20px;
+}
+
+
+.cart-item {
+
+    display: grid;
+
+    grid-template-columns: 65px 1fr auto;
+
+    gap: 12px;
+
+    align-items: center;
+
+    padding: 15px 0;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.cart-item-image {
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 13px;
+
+    background: var(--soft);
+
+    display: grid;
+    place-items: center;
+
+    font-size: 28px;
+
+    overflow: hidden;
+}
+
+
+.cart-item-name {
+    font-weight: 700;
+}
+
+
+.cart-item-price {
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    margin-top: 3px;
+}
+
+
+.cart-options {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-top: 3px;
+}
+
+
+.quantity {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 8px;
+}
+
+
+.quantity button {
+
+    width: 25px;
+    height: 25px;
+
+    border: 1px solid var(--border);
+
+    background: white;
+
+    border-radius: 6px;
+}
+
+
+.remove-item {
+
+    border: 0;
+
+    background: none;
+
+    color: #1f639c;
+
+    font-size: 11px;
+}
+
+
+.cart-footer {
+
+    padding: 20px;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.cart-total-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+
+    font-size: 18px;
+}
+
+
+.checkout-button,
+.whatsapp-checkout {
+
+    width: 100%;
+
+    border: 0;
+
+    border-radius: 13px;
+
+    padding: 15px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-weight: 800;
+}
+
+
+/* =========================================
+   CHECKOUT
+========================================= */
+
+.checkout-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        rgba(15, 30, 45, 0.65);
+
+    z-index: 3000;
+
+    padding: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: 0.3s;
+
+    overflow-y: auto;
+}
+
+
+.checkout-modal.show {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+.checkout-box {
+
+    width: min(1000px, 100%);
+
+    max-height: 94vh;
+
+    overflow-y: auto;
+
+    background: white;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.25);
+}
+
+
+.checkout-header {
+
+    padding: 25px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+
+.checkout-header h2 {
+    font-size: 28px;
+}
+
+
+.checkout-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        1.2fr 0.8fr;
+
+    gap: 30px;
+
+    padding: 30px;
+}
+
+
+.checkout-form-area h3,
+.order-summary h3 {
+
+    font-size: 20px;
+
+    margin-bottom: 5px;
+}
+
+
+.form-note {
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+
+.form-group {
+
+    margin-bottom: 17px;
+}
+
+
+.form-group label {
+
+    display: block;
+
+    font-weight: 700;
+
+    font-size: 13px;
+
+    margin-bottom: 7px;
+}
+
+
+.form-group label span {
+
+    color: var(--muted);
+
+    font-weight: normal;
+}
+
+
+.form-group input,
+.form-group textarea {
+
+    width: 100%;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 11px;
+
+    padding: 13px;
+
+    outline: none;
+
+    resize: vertical;
+
+    background: #fff;
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(43,118,184,0.1);
+}
+
+
+.checkout-small-text {
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-top: 10px;
+}
+
+
+.order-summary {
+
+    background: var(--soft);
+
+    padding: 22px;
+
+    border-radius: 18px;
+
+    height: fit-content;
+}
+
+
+.checkout-items {
+
+    margin-top: 15px;
+}
+
+
+.summary-line {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 13px 0;
+
+    border-bottom:
+        1px solid var(--border);
+
+    font-size: 13px;
+}
+
+
+.summary-line small {
+
+    display: block;
+
+    color: var(--muted);
+
+    margin-top: 3px;
+}
+
+
+.summary-total {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 20px;
+
+    font-size: 20px;
+}
+
+
+.summary-total strong {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+    padding: 50px 20px;
+
+    text-align: center;
+
+    background: #14222f;
+
+    color: white;
+}
+
+
+.footer-logo {
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+    margin-bottom: 5px;
+}
+
+
+footer > p {
+
+    color: #b7cbdc;
+
+    font-size: 13px;
+}
+
+
+.footer-links {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    margin: 20px 0;
+}
+
+
+.footer-links a:hover {
+    color: #8fcaff;
+}
+
+
+.copyright {
+
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark {
+
+    --background: #101b26;
+    --surface: #172635;
+    --soft: #203448;
+
+    --text: #eff8ff;
+    --muted: #a9c0d4;
+
+    --border: #31485e;
+}
+
+
+body.dark .header {
+
+    background:
+        rgba(16, 27, 38, 0.94);
+}
+
+
+body.dark .secondary-button,
+body.dark .search-box,
+body.dark .filter,
+body.dark .size-button,
+body.dark .quantity button {
+
+    background: var(--surface);
+
+    color: var(--text);
+}
+
+
+body.dark .shop-section {
+    background: var(--background);
+}
+
+
+body.dark .checkout-box,
+body.dark .cart-sidebar {
+
+    background: var(--surface);
+}
+
+
+body.dark .form-group input,
+body.dark .form-group textarea {
+
+    background: #132130;
+
+    color: white;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .product-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+
+    .category-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .header {
+        padding: 14px 5%;
+    }
+
+
+    nav {
+
+        position: absolute;
+
+        top: 75px;
+
+        left: 5%;
+        right: 5%;
+
+        background: white;
+
+        border:
+            1px solid var(--border);
+
+        border-radius: 15px;
+
+        padding: 15px;
+
+        display: none;
+
+        flex-direction: column;
+
+        gap: 5px;
+
+        box-shadow: var(--shadow);
+    }
+
+
+    nav.show {
+        display: flex;
+    }
+
+
+    nav a {
+        padding: 12px;
+    }
+
+
+    .menu-button {
+        display: grid;
+    }
+
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+        padding: 60px 6%;
+
+        text-align: center;
+    }
+
+
+    .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+
+    .hero-decoration {
+
+        min-height: 350px;
+
+        transform: scale(0.85);
+    }
+
+
+    .product-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .checkout-layout {
+
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .logo h1 {
+        font-size: 15px;
+    }
+
+
+    .logo > span {
+
+        width: 38px;
+        height: 38px;
+    }
+
+
+    .header-actions {
+        gap: 5px;
+    }
+
+
+    .hero h2 {
+        font-size: 46px;
+    }
+
+
+    .section {
+        padding: 65px 5%;
+    }
+
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+
+    .category-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .product-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 12px;
+    }
+
+
+    .product-image {
+        height: 190px;
+    }
+
+
+    .product-info {
+        padding: 13px;
+    }
+
+
+    .product-name {
+        font-size: 16px;
+    }
+
+
+    .product-bottom {
+
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .add-button {
+        width: 100%;
+    }
+
+
+    .checkout-modal {
+        padding: 10px;
+    }
+
+
+    .checkout-layout {
+        padding: 18px;
+    }
+
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+
+}
+/* =========================================
+   CUTE WEBSITE ENTRANCE ANIMATION
+========================================= */
+
+body {
+    animation: pageEnter 0.8s ease-out both;
+}
+
+.header {
+    animation: slideDown 0.8s ease-out 0.1s both;
+}
+
+.hero-content {
+    animation: cuteFadeUp 0.9s ease-out 0.2s both;
+}
+
+.hero-decoration {
+    animation: cuteFadeUp 1s ease-out 0.35s both;
+}
+
+.section-heading {
+    animation: cuteFadeUp 0.8s ease-out both;
+}
+
+/* Whole page */
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Header drops down softly */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cute floating entrance */
+@keyframes cuteFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Little floating effect for the hero decorations */
+.hero-card {
+    animation: floatCute 3s ease-in-out infinite;
+}
+
+.card-one {
+    animation-delay: 0s;
+}
+
+.card-two {
+    animation-delay: 0.4s;
+}
+
+.card-three {
+    animation-delay: 0.8s;
+}
+
+@keyframes floatCute {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+/* =========================================
+   CUTE WELCOME SCREEN
+========================================= */
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--background, #f7fbff);
+
+    animation: welcomeDisappear 0.8s ease forwards;
+    animation-delay: 2.2s;
+}
+
+.welcome-content {
+    text-align: center;
+    animation: welcomePop 1s ease forwards;
+}
+
+.welcome-logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #d6ecfc;
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    animation: logoFloat 2s ease-in-out infinite;
+}
+
+.welcome-small {
+    margin: 0 0 8px;
+
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.welcome-content h1 {
+    margin: 0;
+
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: 700;
+}
+
+.welcome-text {
+    margin-top: 12px;
+
+    font-size: 15px;
+    opacity: 0.7;
+}
+
+.welcome-sparkles {
+    margin-top: 20px;
+
+    font-size: 18px;
+    letter-spacing: 10px;
+
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   WELCOME ANIMATIONS
+========================================= */
+
+@keyframes welcomePop {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes logoFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+}
+
+@keyframes welcomeDisappear {
+
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+}
+/* =========================================
+   CUTE TAP / CLICK EFFECT
+========================================= */
+
+.tap-effect {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999999;
+
+    font-size: 18px;
+    color: #6fb3e8;
+
+    transform: translate(-50%, -50%) scale(0);
+    animation: tapPop 0.7s ease-out forwards;
+}
+
+@keyframes tapPop {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+
+    25% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -80px) scale(0.7);
+    }
+}
+/* =========================================
+   EA LOGO GLOW
+========================================= */
+
+.logo > span,
+.welcome-logo {
+    animation: logoGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(111, 179, 232, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 22px rgba(111, 179, 232, 0.35);
+    }
+}
+
+
+/* =========================================
+   ADDED TO BAG POPUP
+========================================= */
+
+.bag-popup {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 18px;
+
+    border-radius: 16px;
+
+    background: var(--card-bg, #ffffff);
+    color: var(--text-color, #222);
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    animation: bagPopup 2.5s ease forwards;
+}
+
+.bag-popup-icon {
+    font-size: 22px;
+}
+
+@keyframes bagPopup {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.9);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.95);
+    }
+}
+
+
+/* =========================================
+   SMOOTH THEME TRANSITION
+========================================= */
+
+html,
+body,
+.header,
+.section,
+.about-section,
+footer,
+.product-card,
+.category-card,
+.cart-sidebar,
+.checkout-box,
+.bag-popup,
+button,
+input,
+textarea {
+    transition:
+        background-color 0.45s ease,
+        color 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+
+/* Make theme switching feel smoother */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.heart{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:var(--primary);font-size:20px}
+.shop-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 18px}
+.shop-tools>*{padding:10px 14px;border:1px solid var(--border);border-radius:30px;background:#fff;color:#1f2e3b;font:inherit}
+.zoom{display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,30,45,.9);align-items:center;justify-content:center}
+.zoom.open{display:flex}
+.zoom img{max-width:92%;max-height:85%;border-radius:14px}
+.floating{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;flex-direction:column;gap:8px}
+.floating>*{width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-size:16px;text-decoration:none}
+.floating a{background:#25d366;font-size:12px;font-weight:700}
+.faq{max-width:700px;margin:0 auto;padding:40px 20px}
+.faq details{border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:10px}
+.faq summary{font-weight:700;cursor:pointer}
+
+
+/* Shorter product cards */
+.product-card .product-image{height:auto!important;min-height:0!important;aspect-ratio:1/1!important}
+.product-card .product-image img{width:100%;height:100%;object-fit:cover}
+.product-card .product-info{padding:6px 8px 8px!important}
+.product-card .product-category,.product-card .color-label{display:none!important}
+.product-card .product-name{font-size:14px!important;margin:0 0 4px!important;min-height:0!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-card .product-option{margin:4px 0!important}
+.product-card .color-swatch{width:18px!important;height:18px!important;min-width:0!important;min-height:0!important}
+.product-card .size-button{min-width:0!important;min-height:0!important;padding:3px 7px!important;font-size:12px!important}
+.product-card .product-bottom{margin-top:4px!important;gap:4px!important}
+.product-card .product-price{font-size:17px!important}
+.product-card .add-button{min-height:32px!important;padding:5px 10px!important;font-size:13px!important}
+</style>
+</head>
+
+<body>
+
+    <!-- WELCOME SCREEN -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-logo">EA</div>
+            <p class="welcome-small">WELCOME TO</p>
+            <h1>El Aesthetics NG</h1>
+            <p class="welcome-text">Cute things. Pretty moments. ♡</p>
+            <div class="welcome-sparkles">✦ ✧ ✦</div>
+        </div>
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <span>EA</span>
+            <div>
+                <h1>El Aesthetics</h1>
+                <small>NG</small>
+            </div>
+        </div>
+
+        <nav id="navigation">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button id="themeButton" class="icon-button" type="button" aria-label="Toggle theme">
+                ☾
+            </button>
+
+            <button id="cartButton" class="cart-button" type="button" aria-label="Open shopping cart">
+                🛍️
+                <span id="cartCount">0</span>
+            </button>
+
+            <button id="menuButton" class="menu-button" type="button" aria-label="Open menu">
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">WELCOME TO EL AESTHETICS NG</p>
+
+                <h2>
+                    Cute things.
+                    <span>Pretty moments.</span>
+                </h2>
+
+                <p class="hero-text">
+                    Discover beautiful fashion pieces, accessories,
+                    jewelry, gifts and aesthetic goodies made to add
+                    a little extra sparkle to your everyday life.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#shop" class="primary-button">Shop Now</a>
+                    <a href="#categories" class="secondary-button">Explore Categories</a>
+                </div>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-card card-one">🎀</div>
+                <div class="hero-card card-two">💍</div>
+                <div class="hero-card card-three">👜</div>
+                <div class="hero-circle">✨</div>
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section id="categories" class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">SHOP YOUR FAVOURITES</p>
+                <h2>Browse Categories</h2>
+                <p>Find something cute for every mood.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <button class="category-card" data-category="Fashion" type="button">
+                    <span>👚</span><h3>Fashion</h3><p>Cute clothing pieces</p>
+                </button>
+                <button class="category-card" data-category="Jewelry &amp; Accessories" type="button">
+                    <span>💎</span><h3>Jewelry &amp; Accessories</h3><p>Pretty little details</p>
+                </button>
+                <button class="category-card" data-category="Beauty &amp; Skincare" type="button">
+                    <span>💄</span><h3>Beauty &amp; Skincare</h3><p>Glow &amp; care</p>
+                </button>
+                <button class="category-card" data-category="Tech &amp; Gadgets" type="button">
+                    <span>🎧</span><h3>Tech &amp; Gadgets</h3><p>Tech &amp; more</p>
+                </button>
+                <button class="category-card" data-category="Aesthetic Home" type="button">
+                    <span>🏡</span><h3>Aesthetic Home</h3><p>Aesthetic home goodies</p>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section featured-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">HANDPICKED FOR YOU</p>
+                <h2>Featured Pieces</h2>
+            </div>
+
+            <div id="featuredProducts" class="product-grid"></div>
+
+        </section>
+
+
+        <!-- SHOP -->
+        <section id="shop" class="section shop-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">OUR COLLECTION</p>
+                <h2>Shop Everything</h2>
+                <p>Take your time. Find your favourite.</p>
+            </div>
+
+            <div class="shop-tools">
+
+                <div class="search-box">
+                    <span>🔎</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search products..."
+                    >
+                </div>
+
+                <div class="filters">
+
+                    <button class="filter active" data-category="All" type="button">All</button>
+                    <button class="filter" data-category="Fashion" type="button">Fashion</button>
+                    <button class="filter" data-category="Jewelry &amp; Accessories" type="button">Jewelry &amp; Accessories</button>
+                    <button class="filter" data-category="Beauty &amp; Skincare" type="button">Beauty &amp; Skincare</button>
+                    <button class="filter" data-category="Tech &amp; Gadgets" type="button">Tech &amp; Gadgets</button>
+                    <button class="filter" data-category="Aesthetic Home" type="button">Aesthetic Home</button>
+
+                </div>
+
+            </div>
+
+            <div id="productGrid" class="product-grid"></div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about" class="about-section">
+
+            <div class="about-content">
+
+                <p class="eyebrow">ABOUT US</p>
+
+                <h2>
+                    A little aesthetic
+                    corner made with love ♡
+                </h2>
+
+                <p>
+                    El Aesthetics NG is all about finding those
+                    cute little pieces that make you smile.
+                    From fashion and jewelry to gifts and
+                    everyday goodies, we are here to make
+                    shopping fun and beautiful.
+                </p>
+
+                <div class="social-buttons">
+
+                    <a
+                        href="https://wa.me/2347025993775"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="whatsapp-link"
+                    >
+                        💬 WhatsApp
+                    </a>
+
+                    <a
+                        href="https://www.tiktok.com/@elaestheticsng.01"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="tiktok-link"
+                    >
+                        🎵 TikTok
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    <section id="faq" class="faq">
+            <h2>Questions &amp; answers</h2>
+            <details><summary>How do I order?</summary><p>Add items to your bag, fill in the checkout form and send your order on WhatsApp.</p></details>
+            <details><summary>How do I pay?</summary><p>Pay by bank transfer to the OPay account shown at checkout. Attach your receipt in the WhatsApp chat.</p></details>
+            <details><summary>Do you deliver?</summary><p>Yes, within and outside Ekiti for a fee. Pick up is free.</p></details>
+        </section>
+
+    </main>
+
+
+    <!-- CART OVERLAY -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+
+
+    <!-- CART SIDEBAR -->
+    <aside id="cartSidebar" class="cart-sidebar">
+
+        <div class="cart-header">
+
+            <div>
+                <p class="eyebrow">YOUR BAG</p>
+                <h2>Shopping Cart</h2>
+            </div>
+
+            <button id="closeCart" class="close-button" type="button" aria-label="Close cart">
+                ×
+            </button>
+
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-footer">
+
+            <div class="cart-total-row">
+                <span>Total</span>
+                <strong id="cartTotal">₦0</strong>
+            </div>
+
+            <button id="checkoutButton" class="checkout-button" type="button">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkoutModal" class="checkout-modal">
+
+        <div class="checkout-box">
+
+            <div class="checkout-header">
+
+                <div>
+                    <p class="eyebrow">ALMOST THERE ♡</p>
+                    <h2>Checkout</h2>
+                </div>
+
+                <button
+                    id="closeCheckout"
+                    class="close-button"
+                    type="button"
+                    aria-label="Close checkout"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="checkout-layout">
+
+                <!-- CUSTOMER INFORMATION -->
+                <div class="checkout-form-area">
+
+                    <h3>Delivery Information</h3>
+
+                    <p class="form-note">
+                        Please enter your details so we can
+                        process your order correctly.
+                    </p>
+
+                    <form id="checkoutForm">
+
+                        <div class="form-group">
+                            <label for="customerName">Full Name *</label>
+                            <input
+                                type="text"
+                                id="customerName"
+                                name="customerName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerPhone">Phone Number *</label>
+                            <input
+                                type="tel"
+                                id="customerPhone"
+                                name="customerPhone"
+                                placeholder="e.g. 08012345678"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="customerEmail">Email (optional)</label>
+                            <input type="email" id="customerEmail" autocomplete="email" placeholder="you@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deliveryOption">Pickup or Delivery *</label>
+                            <select id="deliveryOption" required style="width:100%;padding:12px;border-radius:10px;font:inherit">
+                                <option value="">Choose an option</option>
+                                <option value="pickup">Pick up (Free)</option>
+                                <option value="within">Delivery within Ekiti (fee applies)</option>
+                                <option value="outside">Delivery outside Ekiti (fee applies)</option>
+                            </select>
+                        </div>
+
+                        <!-- NIGERIAN STATE SELECTION -->
+                        <div class="form-group">
+
+                            <label for="deliveryState">Delivery State *</label>
+
+                            <select
+                                id="deliveryState"
+                                name="deliveryState"
+                                required
+                            >
+                                <option value="">Select your state</option>
+                                <option value="Abia">Abia</option>
+                                <option value="Adamawa">Adamawa</option>
+                                <option value="Akwa Ibom">Akwa Ibom</option>
+                                <option value="Anambra">Anambra</option>
+                                <option value="Bauchi">Bauchi</option>
+                                <option value="Bayelsa">Bayelsa</option>
+                                <option value="Benue">Benue</option>
+                                <option value="Borno">Borno</option>
+                                <option value="Cross River">Cross River</option>
+                                <option value="Delta">Delta</option>
+                                <option value="Ebonyi">Ebonyi</option>
+                                <option value="Edo">Edo</option>
+                                <option value="Ekiti">Ekiti</option>
+                                <option value="Enugu">Enugu</option>
+                                <option value="FCT">Federal Capital Territory (FCT)</option>
+                                <option value="Gombe">Gombe</option>
+                                <option value="Imo">Imo</option>
+                                <option value="Jigawa">Jigawa</option>
+                                <option value="Kaduna">Kaduna</option>
+                                <option value="Kano">Kano</option>
+                                <option value="Katsina">Katsina</option>
+                                <option value="Kebbi">Kebbi</option>
+                                <option value="Kogi">Kogi</option>
+                                <option value="Kwara">Kwara</option>
+                                <option value="Lagos">Lagos</option>
+                                <option value="Nasarawa">Nasarawa</option>
+                                <option value="Niger">Niger</option>
+                                <option value="Ogun">Ogun</option>
+                                <option value="Ondo">Ondo</option>
+                                <option value="Osun">Osun</option>
+                                <option value="Oyo">Oyo</option>
+                                <option value="Plateau">Plateau</option>
+                                <option value="Rivers">Rivers</option>
+                                <option value="Sokoto">Sokoto</option>
+                                <option value="Taraba">Taraba</option>
+                                <option value="Yobe">Yobe</option>
+                                <option value="Zamfara">Zamfara</option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- LOCAL GOVERNMENT SELECTION -->
+                        <div class="form-group">
+
+                            <label for="deliveryLga">Local Government Area *</label>
+
+                            <input
+                                type="text"
+                                id="deliveryLga"
+                                name="deliveryLga"
+                                list="lgaList"
+                                placeholder="Type or choose your LGA"
+                                required
+                            >
+                            <datalist id="lgaList"></datalist>
+
+                        </div>
+
+
+                        <!-- TOWN / AREA -->
+                        <div class="form-group">
+
+                            <label for="deliveryTown">Town / Area *</label>
+
+                            <input
+                                type="text"
+                                id="deliveryTown"
+                                name="deliveryTown"
+                                placeholder="Enter your town or area"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- FULL ADDRESS -->
+                        <div class="form-group">
+
+                            <label for="deliveryAddress">Full Delivery Address *</label>
+
+                            <textarea
+                                id="deliveryAddress"
+                                name="deliveryAddress"
+                                placeholder="House number, street name and landmarks"
+                                autocomplete="street-address"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- ORDER NOTE -->
+                        <div class="form-group">
+
+                            <label for="customerNote">
+                                Order Note <span>(optional)</span>
+                            </label>
+
+                            <textarea
+                                id="customerNote"
+                                name="customerNote"
+                                rows="3"
+                                placeholder="Any special instructions?"
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- BANK-TRANSFER -->
+                        <div class="form-group" style="border:1px solid var(--border);border-radius:12px;padding:14px">
+                            <strong>Pay by bank transfer</strong>
+                            <p>Bank: OPay<br>Account name: Dupe Munirat Afolayan<br>Account number: <strong style="user-select:all">7025993775</strong></p>
+                            <p><small>Pay the total, then attach your receipt in the WhatsApp chat. If your delivery fee says “To be confirmed”, send your order first and pay after we confirm the fee.</small></p>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="whatsapp-checkout"
+                        >
+                            💬 Send Order to WhatsApp
+                        </button>
+
+                        <p class="checkout-small-text">
+                            Your order details will be prepared
+                            and sent to El Aesthetics NG on WhatsApp.
+                        </p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+                <div class="order-summary">
+
+                    <h3>Your Order</h3>
+
+                    <div
+                        id="checkoutItems"
+                        class="checkout-items"
+                    ></div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong id="checkoutTotal">₦0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+   
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">
+            El Aesthetics NG ♡
+        </div>
+
+        <p>Cute things for beautiful moments.</p>
+
+        <div class="footer-links">
+
+            <a
+                href="https://wa.me/2347025993775"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                WhatsApp
+            </a>
+
+            <a
+                href="https://www.tiktok.com/@elaestheticsng.01"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                TikTok
+            </a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 El Aesthetics NG. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- YOUR MAIN JAVASCRIPT -->
+    <script>
+window.alert=function(m){var t=document.createElement('div');t.textContent=m;t.setAttribute('role','status');t.style.cssText='position:fixed;left:16px;right:16px;bottom:24px;z-index:99999;background:#3b1f2b;color:#fff;padding:14px;border-radius:12px;text-align:center';document.body.appendChild(t);setTimeout(function(){t.remove()},3500)};
+document.addEventListener('error',function(e){var i=e.target;if(i.tagName==='IMG'&&!i.dataset.ph){i.dataset.ph=1;i.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#f8dce6"/><text x="200" y="210" font-size="26" text-anchor="middle" fill="#8a4a62">Photo coming soon</text></svg>')}},true);
+</script>
 <script>
-const CFG={
- supabaseUrl:"https://xupkglwknzuuamqgcgiw.supabase.co",
- supabaseKey:"sb_publishable_fpmgx4QcjBhbCG1Pm04HEw_lC_vPZ9d",
- whatsapp:"2347025993775",
- paystackKey:"pk_test_placeholder",   // add her pk_ key later; Paystack button stays hidden until then
- opay:{bank:"OPay",name:"Dupe Munirat Afolayan",number:"7025993775"}
-};
-const CATS=["Fashion","Jewelry & Accessories","Beauty & Skincare","Tech & Gadgets","Aesthetic Home"];
-const EMO={"Beauty & Skincare": "💄", "Jewelry & Accessories": "💎", "Tech & Gadgets": "🎧", "Aesthetic Home": "🏡", "Fashion": "👗"};
-const sb=supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
-const $=s=>document.querySelector(s);
-const ngn=n=>"₦"+Number(n||0).toLocaleString("en-NG");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+// Supabase public settings. Never put the secret key here.
+const SUPABASE_URL = "https://xupkglwknzuuamqgcgiw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_fpmgx4QcjBhbCG1Pm04HEw_lC_vPZ9d";
+window.SUPABASE_URL = SUPABASE_URL;
 
-let all=[],cat="All",cart=load("ea_cart",[]),step="cart";
-const prods=()=>all;
-function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
-async function init(){
- $("#grid").innerHTML="<p style='grid-column:1/-1;text-align:center;padding:30px'>Loading…</p>";
- const {data,error}=await sb.from("products").select("*").order("featured",{ascending:false}).order("created_at",{ascending:false});
- if(error){$("#grid").innerHTML="<p style='grid-column:1/-1;text-align:center;padding:30px'>Could not load products.<br><small style='opacity:.7'>Reason: "+esc(error.message||error.code||'unknown')+" ("+esc(error.code||'')+")</small></p>";console.error(error);return}
- all=data;render()}
-function render(){
- $("#cats").innerHTML=["All",...CATS].map(c=>`<button class="pill ${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
- const q=$("#q").value.toLowerCase();
- const list=all.filter(p=>(cat=="All"||p.category==cat)&&p.name.toLowerCase().includes(q));
- $("#grid").innerHTML=list.map(p=>`<div class="card"><div class="ph">${p.image_url?`<img src="${esc(p.image_url)}" loading="lazy" alt="${esc(p.name)}">`:EMO[p.category]||"🎀"}${p.sold_out?'<div class="sold">Sold out</div>':''}</div>
- <h3>${esc(p.name)}</h3>${(p.colors||[]).length?`<div class="sw">${p.colors.map(c=>`<i style="background:${esc(c.hex)}" title="${esc(c.name)}"></i>`).join("")}</div>`:""}
- <div class="row"><span class="price">${ngn(p.price)}</span><button class="add" ${p.sold_out?"disabled":""} onclick="add('${p.id}')">Add to cart</button></div></div>`).join("")||"<p style='grid-column:1/-1;text-align:center;padding:30px'>No products found.</p>";
- $("#cnt").textContent=cart.reduce((a,i)=>a+i.q,0)}
-function add(id){const p=all.find(x=>x.id==id);const i=cart.find(x=>x.id==id);i?i.q++:cart.push({id,name:p.name,price:p.price,q:1});save("ea_cart",cart);render();toast("Added to cart ♡")}
-function chg(id,d){const i=cart.find(x=>x.id==id);i.q+=d;if(i.q<=0)cart=cart.filter(x=>x.id!=id);save("ea_cart",cart);drawer()}
-const total=()=>cart.reduce((a,i)=>a+i.price*i.q,0);
-function openCart(){step="cart";drawer();$("#over").classList.add("on");$("#drawer").classList.add("on")}
-function closeCart(){$("#over").classList.remove("on");$("#drawer").classList.remove("on");render()}
-const hasPaystack=()=>!CFG.paystackKey.includes("placeholder");
-function drawer(){
- if(step=="cart"){$("#dtitle").textContent="Your cart";
-  $("#db").innerHTML=cart.map(i=>`<div class="item"><div class="t"><b>${esc(i.name)}</b><br>${ngn(i.price)}</div><div class="qty"><button onclick="chg('${i.id}',-1)">−</button>${i.q}<button onclick="chg('${i.id}',1)">+</button></div></div>`).join("")||"<p style='text-align:center;padding:30px'>Your cart is empty 🛍️</p>";
-  $("#sum").innerHTML=cart.length?`<div class="tot"><span>Total</span><span>${ngn(total())}</span></div><button class="btn block" onclick="step='checkout';drawer()">Checkout</button>`:"";}
- else{$("#dtitle").textContent="Checkout";
-  $("#db").innerHTML=`<input id="cn" placeholder="Full name"><input id="cp" type="tel" placeholder="Phone / WhatsApp number"><input id="ce" type="email" placeholder="Email (optional)"><textarea id="ca" rows="3" placeholder="Delivery address (house, area, city, state)"></textarea>
-  <div class="note"><b>Pay by OPay transfer</b><br>${esc(CFG.opay.bank)} · ${esc(CFG.opay.name)}<br><b>${esc(CFG.opay.number)}</b><br>Tap “Send Order to WhatsApp” and share your transfer receipt.</div>`;
-  $("#sum").innerHTML=`<div class="tot"><span>Total</span><span>${ngn(total())}</span></div>${hasPaystack()?'<button class="btn pink block" onclick="payPaystack()">Pay with Paystack</button>':''}<button class="btn block" onclick="sendWA()">Send Order to WhatsApp</button><button class="btn ghost block" onclick="step='cart';drawer()">← Back to cart</button>`}}
-function info(){const n=$("#cn").value.trim(),p=$("#cp").value.trim(),e=$("#ce").value.trim(),a=$("#ca").value.trim();
- if(!n||!p||!a){toast("Please fill name, phone and address");return null}return{n,p,e,a}}
-async function record(c,method,ref){const id="EA-"+Date.now().toString().slice(-7);
- const {error}=await sb.from("orders").insert({id,customer:c.n,phone:c.p,email:c.e,address:c.a,items:cart,total:total(),method,status:"pending",ref:ref||null});
- if(error){toast("Could not save order. Try again.");return null}return id}
-function done(){cart=[];save("ea_cart",cart);step="cart";drawer();render()}
-async function sendWA(){const c=info();if(!c)return;const id=await record(c,"WhatsApp");if(!id)return;
- const lines=cart.map(i=>`• ${i.name} x${i.q} = ${ngn(i.price*i.q)}`).join("\n");
- const msg=`Hello El Aesthetics NG ♡\nOrder ${id}\n${lines}\nTotal: ${ngn(total())}\n\nName: ${c.n}\nPhone: ${c.p}\nAddress: ${c.a}\nPayment: OPay transfer`;
- const u="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(msg);done();closeCart();if(!window.open(u,"_blank"))location.href=u}
-function payPaystack(){const c=info();if(!c)return;if(!c.e){toast("Email is needed for Paystack");return}
- const ref="EA"+Date.now();
- PaystackPop.setup({key:CFG.paystackKey,email:c.e,amount:total()*100,currency:"NGN",ref,
-  callback:r=>{record(c,"Paystack",r.reference).then(id=>{if(id){done();closeCart();alert("Thank you "+c.n+"! Order "+id+" received. We will confirm your payment shortly.")}})},
-  onClose:()=>toast("Payment window closed")}).openIframe()}
-init();
-</script></body></html>
+
+</script>
+    
+    <script>
+/* =========================================
+   EL AESTHETICS NG
+   STORE JAVASCRIPT
+========================================= */
+
+
+/* =========================================
+   WHATSAPP NUMBER
+========================================= */
+
+const WHATSAPP_NUMBER = "2347025993775";
+
+
+/* =========================================
+   PRODUCTS
+========================================= */
+
+const products = [
+    {
+        id: 1,
+        name: "Octo Buddy",
+        category: "Accessories",
+        price: 1000,
+        image: "IMG_8986.JPG",
+        featured: true,
+        colors: [
+            { name: "Black", value: "#111111" },
+            { name: "Blue", value: "#15e6db" },
+            { name: "Pink", value: "#f29ab6" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 2,
+        name: "Menstrual Belt",
+        category: "Health & Beauty",
+        price: 10500,
+        image: "IMG-20260612-WA0108.jpg",
+        featured: true,
+        colors: [
+            { name: "Pink", value: "#fa76bf" },
+            { name: "Lilac", value: "#db8dc4" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 3,
+        name: "Small Rosary Necklace",
+        category: "Jewelry",
+        price: 4000,
+        image: "IMG-20260501-WA0051.jpg",
+        featured: true,
+        colors: [
+            { name: "Silver", value: "#c8c8c8" },
+            { name: "Gold", value: "#d7a93c" },
+             { name: "Black", value: "#000000" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 4,
+        name: "Minimal Bracelet",
+        category: "Jewelry",
+        price: 3000,
+        image: "EOUO1964.JPG",
+        featured: true,
+        colors: [
+            { name: "Gold", value: "#d5aa42" },
+            { name: "Silver", value: "#bdbdbd" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 5,
+        name: "Sunset Lamp",
+        category: "Gadgets",
+        price: 8000,
+        image: "IMG_8987.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 6,
+        name: "Lip Liner",
+        category: "Health & Beauty",
+        price: 1000,
+        image: "IMG_8983.JPG",
+        featured: false,
+        colors: [
+            { name: "Black", value: "#000000" },
+             { name: "Wine", value: "#6e1111" },
+            { name: "Brown", value: "#743434" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 7,
+        name: "Cute Press-on Nails",
+        category: "Health & Beauty",
+        price: 3000,
+        image: "IMG_8979.JPG",
+        featured: false,
+        colors: [
+            { name: "Natural", value: "#c991a2" },
+            { name: "Deep-color", value: "#1f1717" },
+            { name: "Light-color", value: "#ffffff" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 8,
+        name: "2-in-1 towel",
+        category: "Household",
+        price: 4500,
+        image: "IMG_8973.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Purple", value: "#b99bd8" },
+             { name: "Blue", value: "#8f97e2" },
+              { name: "Green", value: "#8fec93" },
+           
+           
+        ],
+        sizes: []
+    },
+
+    {
+        id: 9,
+        name: "Face Mask",
+        category: "Health & Beauty",
+        price: 500,
+        image: "IMG_8980.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 10,
+        name: "Lip Mask",
+        category: "Health & Beauty",
+        price: 500,
+        image: "IMG_8981.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 11,
+        name: "Undereye Mask",
+        category: "Health & Beauty",
+        price: 500,
+        image: "IMG_8982.JPG",
+        featured: true,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 12,
+        name: "Face Scrub",
+        category: "Health & Beauty",
+        price: 3000,
+        image: "IMG_8984.JPG",
+        featured: true,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 13,
+        name: "Glow-in-the-dark",
+        category: "Accessories",
+        price: 2100,
+        image: "IMG_8992.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 14,
+        name: "Pimple Patches",
+        category: "Accessories",
+        price: 1000,
+        image: "IMG_8985.JPG",
+        featured: false,
+        colors: [
+            { name: "Blue", value: "#8d79ff" },
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Green", value: "#a7fa86" },
+            { name: "Black", value: "#000000" },
+            { name: "Purple", value: "#4e094e" },
+            { name: "Yellow", value: "#fada24" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 15,
+        name: "Glass Hand Bead",
+        category: "Fashion",
+        price: 1200,
+        image: "IMG-20260825-WA0014.jpg",
+        featured: false,
+        colors: [
+                { name: "Color", value: "#fff7b2" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 16,
+        name: "Mini Cube Led Light",
+        category: "Gadgets",
+        price: 5000,
+        image: "IMG_8988.JPG",
+        featured: true,
+        colors: [],
+        sizes: []
+    },
+
+        {
+        id: 17,
+        name: "Cottage Skirt",
+        category: "Fashion",
+        price: 7500,
+        image: "IMG-20260916-WA0016.jpg",
+        featured: false,
+        colors: [
+             { name: "White", value: "#ffffff" },
+              { name: "Black", value: "#000000" },
+                { name: "Color Of Your Choice", value: "#a8a373" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 18,
+        name: "RGB Led Light",
+        category: "Gadgets",
+        price: 6500,
+        image: "IMG_8989.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 19,
+        name: "Cute Sneakers",
+        category: "Fashion",
+        price: 25000,
+        image: "HZQA8502.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+            { name: "White", value: "#ffffff" },
+            { name: "Black", value: "#111111" }
+        ],
+        sizes: [36, 37, 38, 39, 40, 41, 42],
+    },
+
+    {
+        id: 20,
+        name: "6oup waterbottle",
+        category: "Household",
+        price: 3000,
+        image: "IMG_8977.JPG",
+        featured: false,
+        colors: [
+            { name: "Red", value: "#e70606" },
+            { name: "Green", value: "#74f000" },
+            { name: "Blue", value: "#8385f5" },
+             { name: "Purple", value: "#bf1bf1" },
+            
+        ],
+        sizes: []
+    },
+
+    {
+        id: 21,
+        name: "Perfume Atomizer",
+        category: "Accessories",
+        price: 1000,
+        image: "IMG_8978.JPG",
+        featured: false,
+        colors: [
+            { name: "Gold", value: "#d5aa42" },
+            { name: "Pink", value: "#f728ec" },
+            { name: "Blue", value: "#5b3eff" },
+            { name: "Red", value: "#ff2222" },
+            { name: "Black", value: "#000000" },
+            { name: "Silver", value: "#bdbdbd" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 22,
+        name: "Selfie Stick",
+        category: "Gadgets",
+        price: 4500,
+        image: "IMG_8990.JPG",
+        featured: false,
+        colors: [
+            { name: "Black", value: "#000000" },
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Blue", value: "#3f84c5" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 23,
+        name: "Influencer Led Light",
+        category: "Gadgets",
+        price: 9000,
+        image: "IMG_8991.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Lilac", value: "#b99bd8" },
+             { name: "Black", value: "#000000" },
+            { name: "Blue", value: "#a8ceff" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 24,
+        name: "Hello Kitty Necklace",
+        category: "Jewelry",
+        price: 3000,
+        image: "IMG_9058.JPG",
+        featured: false,
+        colors: [
+            { name: "Gold", value: "#d7a93c" },
+            { name: "Silver", value: "#c8c8c8" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 25,
+        name: "Nice Waterbottle",
+        category: "Household",
+        price: 2100,
+        image: "IMG_8993.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Blue", value: "#83ccf7" },
+            { name: "Green", value: "#9aff72" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 26,
+        name: "Glass Bead",
+        category: "Accessories",
+        price: 3000,
+        image: "UCRC2928.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+             { name: "Blue", value: "#2600ff" },
+              { name: "Black", value: "#000000" },
+               { name: "Yellow", value: "#ffee01" },
+                { name: "Red", value: "#ec0707" },
+            { name: "White", value: "#ffffff" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 27,
+        name: "Cute Alarm Clock",
+        category: "Household",
+        price: 4000,
+        image: "UDJP4047.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#ff82d5" },
+            { name: "Blue", value: "#9dcbff" },
+            { name: "Black", value: "#000000" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 28,
+        name: "Cute Hair Clip Set",
+        category: "Fashion",
+        price: 3000,
+        image: "IMG_9044.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Blue", value: "#1d44f3" },
+             { name: "Purple", value: "#c11df3" },
+              { name: "Red", value: "#fa0800" },
+               { name: "Green", value: "#01ff38" },
+            { name: "Yellow", value: "#ffe600" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 29,
+        name: "Barbie Hair Clip",
+        category: "Fashion",
+        price: 4000,
+        image: "IMG_9045.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 30,
+        name: "5-in-1 cat eyelash",
+        category: "Fashion",
+        price: 4000,
+        image: "IMG_9051.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 31,
+        name: "Mini Hand Fan",
+        category: "Accessories",
+        price: 4000,
+        image: "IMG_9047.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Blue", value: "#80acff" },
+             { name: "Yellow", value: "#fcff35" },
+              { name: "Orange", value: "#ffb923" },
+               { name: "Purple", value: "#b03ffc" },
+            { name: "Black", value: "#000000" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 32,
+        name: "3-in-1 Customized Bead",
+        category: "Jewelry",
+        price: 6500,
+        image: "STNT4837.JPG",
+        featured: false,
+        colors: [
+            { name: "Black", value: "#000000" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 33,
+        name: "Bayonetta Glasses",
+        category: "Fashion",
+        price: 3500,
+        image: "IMG_9062.JPG",
+        featured: false,
+        colors: [
+            { name: "Red", value: "#be2828" },
+            { name: "Leopard", value: "#c19a6b" },
+            { name: "Black", value: "#000000" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 34,
+        name: "Yin & Yang Hand Bead",
+        category: "Accessories",
+        price: 4000,
+        image: "IMG_9056.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 35,
+        name: "Cute Small-size Headband",
+        category: "Fashion",
+        price: 800,
+        image: "IMG_9052.JPG",
+        featured: false,
+        colors: [
+            { name: "White", value: "#ffffff" },
+            { name: "Black", value: "#000000" },
+              { name: "Color Of Your Choice", value: "#726262" },
+            { name: "Pink", value: "#f29ab6" }
+        ],
+        sizes: [],
+    },
+
+    {
+        id: 36,
+        name: "Clip-on earring",
+        category: "Fashion",
+        price: 3500,
+        image: "IMG_9060.JPG",
+        featured: false,
+        colors: [
+             { name: "Gold", value: "#d7a93c" },
+            { name: "Silver", value: "#c8c8c8" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 37,
+        name: "Aesthetic Wall Collage",
+        category: "Household",
+        price: 3500,
+        image: "IMG_9063.JPG",
+        featured: false,
+        colors: [
+            { name: "Purple", value: "#b619ff" },
+            { name: "Pink", value: "#f29ab6" },
+              { name: "White", value: "#ffffff" },
+                { name: "Yellow", value: "#fbff16" },
+            { name: "Blue", value: "#8e9fff" }
+        ],
+        sizes: [12]
+    },
+
+    {
+        id: 38,
+        name: "Yin & Yang Handchain",
+        category: "Jewelry",
+        price: 3000,
+        image: "IMG_9057.JPG",
+        featured: false,
+        colors: [
+              { name: "Gold", value: "#d7a93c" },
+            { name: "Silver", value: "#c8c8c8" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 39,
+        name: "Scrunchies",
+        category: "Fashion",
+        price: 500,
+        image: "IMG_9053.JPG",
+        featured: false,
+        colors: [
+            { name: "Any color", value: "#e8ebea" },
+            { name: "Deep color", value: "#111111" },
+            { name: "Light color", value: "#ffffff" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 40,
+        name: "Stud Earrings",
+        category: "Jewelry",
+        price: 3000,
+        image: "HSYV4169.JPG",
+        featured: false,
+        colors: [
+                  { name: "Gold", value: "#d7a93c" },
+            { name: "Silver", value: "#c8c8c8" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 41,
+        name: "Yin & Yang Necklace",
+        category: "Jewelry",
+        price: 3000,
+        image: "IMG_9059.JPG",
+        featured: false,
+        colors: [
+                { name: "Gold", value: "#d7a93c" },
+            { name: "Silver", value: "#c8c8c8" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 42,
+        name: "Honey & Turmeric Bath-soap",
+        category: "Health & Beauty",
+        price: 3000,
+        image: "IMG_1651.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 43,
+        name: "Lip Combo",
+        category: "Health & Beauty",
+        price: 2500,
+        image: "IMG_9043.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#ff54a9" },
+              { name: "Nude", value: "#ee9d6e" },
+                { name: "Red", value: "#ff3434" },
+                  { name: "Wine", value: "#992323" },
+                    { name: "Clear", value: "#ffffff" },
+            { name: "Brown", value: "#461f1f" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 44,
+        name: "Grillz",
+        category: "Accessories",
+        price: 15000,
+        image: "NHPY4774.JPG",
+        featured: false,
+        colors: [
+            { name: "Gold", value: "#d7a93c" },
+             { name: "Black", value: "#000000" },
+            { name: "Silver", value: "#c8c8c8" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 45,
+        name: "Bubble Gun",
+        category: "Gadgets",
+        price: 6500,
+        image: "IMG_9101.JPG",
+        featured: false,
+        colors: [
+              { name: "Pink", value: "#ff8196" },
+             { name: "Blue", value: "#82c7ff" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 46,
+        name: "P9 Headphone",
+        category: "Gadgets",
+        price: 6500,
+        image: "IMG_9155.JPG",
+        featured: false,
+        colors: [
+               { name: "Red", value: "#ff002b" },
+             { name: "Blue", value: "#1726fc" },
+                { name: "Black", value: "#000000" },
+             { name: "White", value: "#ffffff" },
+                { name: "Silver", value: "#c8c8c8" },
+             { name: "Green", value: "#1fbb00" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 47,
+        name: "Clip-on Braces",
+        category: "Accessories",
+        price: 15000,
+        image: "KWIO2463.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#ff6395" },
+            { name: "Blue", value: "#3e14d6" },
+          { name: "Green", value: "#14d614" },
+            { name: "Red", value: "#e60707" },
+             { name: "Purple", value: "#af14d6" },
+            { name: "Black", value: "#111111" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 48,
+        name: "Rubik's Cube",
+        category: "Household",
+        price: 2000,
+        image: "EUUR7654.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 49,
+        name: "TWS Ultrapods Max",
+        category: "Gadgets",
+        price: 4000,
+        image: "DXUK0486.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#ffa8c3" },
+            { name: "Blue", value: "#ae97ff" },
+          { name: "Green", value: "#86ee86" },
+             { name: "White", value: "#ffffff" },
+            { name: "Black", value: "#111111" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 50,
+        name: "Tattoo Sticker",
+        category: "Health & Beauty",
+        price: 600,
+        image: "FZII4777.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+        {
+        id: 51,
+        name: "Oral Irrigator",
+        category: "Health & Beauty",
+        price: 8000,
+        image: "FFHC9562.JPG",
+        featured: false,
+        colors: [
+            { name: "Coral", value: "#ffb286" },
+            { name: "White", value: "#ffffff" },
+            { name: "Green", value: "#8cfa91" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 52,
+        name: "Tummy Wrap",
+        category: "Health & Beauty",
+        price: 6500,
+        image: "IMG_9106.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 53,
+        name: "Eye Mascara",
+        category: "Health & Beauty",
+        price: 3000,
+        image: "KGOM5343.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 54,
+        name: "Cat Headphone",
+        category: "Gadgets",
+        price: 8000,
+        image: "UFIN2111.JPG",
+        featured: false,
+        colors: [
+            { name: "Black", value: "#000000" },
+          { name: "Purple", value: "#e062ff" },
+         { name: "Pink", value: "#ff7dba" },
+          { name: "Blue", value: "#1e207c" },
+            { name: "Green", value: "#87ff62" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 55,
+        name: "Mini Basket",
+        category: "Household",
+        price: 1000,
+        image: "IYXV4241.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 56,
+        name: "Jean Palazzo Trousers",
+        category: "Fashion",
+        price: 15500,
+        image: "IMG_9123.JPG",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Blue", value: "#506ab3" },
+            { name: "Black", value: "#111111" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 57,
+        name: "Butterfly Led Light",
+        category: "Household",
+        price: 800,
+        image: "IMG_9094.JPG",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 58,
+        name: "Big Hello Kitty Necklace",
+        category: "Jewelry",
+        price: 4000,
+        image: "IMG-20260618-WA0091.jpg",
+        featured: false,
+        colors: [
+            { name: "Silver", value: "#c5d4d4" },
+            { name: "Gold", value: "#d7a93c" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 59,
+        name: "Tongue Scraper",
+        category: "Health & Beauty",
+        price: 1000,
+        image: "IMG-20260817-WA0016.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 60,
+        name: "Plain Basic Top",
+        category: "Fashion",
+        price: 5500,
+        image: "IMG-20260913-WA0021.jpg",
+        featured: false,
+        colors: [
+            { name: "Black", value: "#000000" },
+              { name: "White", value: "#ffffff" },
+                { name: "Pink", value: "#fd85cf" },
+                  { name: "Pick the color you want", value: "#bbbab8" }
+                  ],
+        sizes: []
+    },
+
+    {
+        id: 61,
+        name: "Pocket Perfume",
+        category:"Health & Beauty",
+        price: 1500,
+        image: "IMG-20260826-WA0058.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 62,
+        name: "Plain Long Sleeve Basic Top",
+        category: "Fashion",
+        price: 6500,
+        image: "IMG-20260725-WA0018.jpg",
+        featured: false,
+        colors: [
+             { name: "Black", value: "#000000" },
+              { name: "White", value: "#ffffff" },
+                { name: "Pink", value: "#fd85cf" },
+                  { name: "Pick the color you want", value: "#bbbab8" }
+                  ],
+        sizes: []
+    },
+
+    {
+        id: 63,
+        name: "Iyoo Cartel Necklace",
+        category: "Jewelry",
+        price: 15000,
+        image: "IMG-20260520-WA0049.jpg",
+        featured: false,
+        colors: [
+           { name: "Silver", value: "#c5d4d4" },
+            { name: "Gold", value: "#d7a93c" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 64,
+        name: "Face Cap",
+        category: "Fashion",
+        price: 8000,
+        image: "IMG-20260823-WA0017.jpg",
+        featured: false,
+        colors: [
+            { name: "Color Of Your Choice", value: "#111111" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 65,
+        name: "Cute Package",
+        category: "Gifts",
+        price: 17000,
+        image: "IMG-20260808-WA0006.jpg",
+        featured: false,
+        colors: [
+            { name: "Green", value: "#5cfd84" },
+            { name: "Pink", value: "#f29ab6" },
+             { name: "Purple", value: "#bd96f1" },
+              { name: "Orange", value: "#ffc353" },
+               { name: "Black", value: "#000000" },
+                { name: "White", value: "#ffffff" },
+            { name: "Blue", value: "#7599ff" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 66,
+        name: "Attachment Septum Piercing",
+        category: "Jewelry",
+        price: 1000,
+        image: "IMG-20260911-WA0017.jpg",
+        featured: false,
+        colors: [
+             { name: "Silver", value: "#c5d4d4" },
+            { name: "Gold", value: "#d7a93c" }
+         
+        ],
+        sizes: []
+    },
+
+    {
+        id: 67,
+        name: "Customized Waist Bead",
+        category: "Jewelry",
+        price: 20000,
+        image: "IMG-20260817-WA0018.jpg",
+        featured: false,
+        colors: [
+            { name: "Any Color Of Your Choice", value: "#ffffff" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 68,
+        name: "Dainty Necklace",
+        category: "Jewelry",
+        price: 3000,
+        image: "HIBD6745.JPG",
+        featured: false,
+        colors: [
+            { name: "Silver", value: "#c5d4d4" },
+            { name: "Gold", value: "#d7a93c" },
+            { name: "Black", value: "#111111" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 69,
+        name: "Attachment Nose-ring",
+        category: "Jewelry",
+        price: 2500,
+        image: "QVIT9009.JPG",
+        featured: false,
+        colors: [
+            { name: "Silver", value: "#c5d4d4" },
+            { name: "Gold", value: "#d7a93c" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 70,
+        name: "Jersey Scarf",
+        category: "Fashion",
+        price: 2500,
+        image: "IMG-20260605-WA0029.jpg",
+        featured: false,
+        colors: [
+            { name: "Color of your choice", value: "#8d6d77" },
+           
+        ],
+        sizes: []
+    },
+
+    {
+        id: 71,
+        name: "Mini Hair straightner",
+        category: "Household",
+        price: 3000,
+        image: "IMG-20260817-WA0045.jpg",
+        featured: false,
+        colors: [
+            { name: "Light Blue", value: "#51ceff" },
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Green", value: "#72ff72" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 72,
+        name: "Hot Water Bag",
+        category: "Health & Beauty",
+        price: 2000,
+        image: "IMG-20261019-WA0089.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 73,
+        name: "Futura Wig",
+        category: "Fashion",
+        price: 57000,
+        image: "IMG-20260926-WA0005.jpg",
+        featured: false,
+        colors: [
+            { name: "Color", value: "#967b7b" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 74,
+        name: "Bottle Umbrella",
+        category: "Household",
+        price: 5000,
+        image: "IMG-20260904-WA0038.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 75,
+        name: "Marvel crocs",
+        category: "Fashion",
+        price: 42000,
+        image: "IMG-20261016-WA0011.jpg",
+        featured: false,
+        colors: [
+            { name: "Red", value: "#b81818" },
+            { name: "Black", value: "#111111" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 76,
+        name: "Peel-off Mask",
+        category: "Health & Beauty",
+        price: 2500,
+        image: "IMG-20260409-WA0000.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 77,
+        name: "Lala Cluster Eyelashes",
+        category: "Health & Beauty",
+        price: 8500,
+        image: "IMG-20260925-WA0027.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 78,
+        name: "Daisy Pillow",
+        category: "Household",
+        price: 6700,
+        image: "IMG-20261012-WA0056.jpg",
+        featured: false,
+        colors: [
+             { name: "Yellow", value: "#f5f783" },
+              { name: "Pink", value: "#ff9dd9" },
+            { name: "Gray", value: "#c8c8c8" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 79,
+        name: "Plain Jorts",
+        category: "Fashion",
+        price: 7500,
+        image: "IMG-20261010-WA0004.jpg",
+        featured: false,
+        colors: [
+            { name: "Black", value: "#000000" },
+             { name: "Pink", value: "#ff57a6fd" },
+              { name: "White", value: "#fffffffd" },
+               { name: "Color of your choice", value: "#85566bfd" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 80,
+        name: "Mini Travelling Bag",
+        category: "Household",
+        price: 3000,
+        image: "IMG-20260824-WA0005.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 81,
+        name: "Pro LED 600 light",
+        category: "Gadgets",
+        price: 28500,
+        image: "IMG-20261121-WA0015.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 82,
+        name: "Designed Jort Joggers",
+        category: "Fashion",
+        price: 8500,
+        image: "IMG-20261121-WA0045.jpg",
+        featured: false,
+        colors: [
+             { name: "Black", value: "#000000" },
+             { name: "Pink", value: "#ff57a6fd" },
+              { name: "White", value: "#fffffffd" },
+              { name: "Gray", value: "#c8c8c8" },
+               { name: "Color of your choice", value: "#85566bfd" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 83,
+        name: "Candy Beads",
+        category: "Accessories",
+        price: 3000,
+        image: "IMG-20260926-WA0002.jpg",
+        featured: false,
+        colors: [
+            { name: "Pink", value: "#f29ab6" },
+            { name: "Black", value: "#000000" },
+             { name: "Light Blue", value: "#84d5fafd" },
+              { name: "White", value: "#fffffffd" },
+              { name: "Color of your choice", value: "#85566bfd" },
+              { name: "Red", value: "#df1919" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 84,
+        name: "Niacinamide Face Serum",
+        category: "Health & Beauty",
+        price: 5000,
+        image: "IMG-20260922-WA0010.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 85,
+        name: "Supreme Belt",
+        category: "Accessories",
+        price: 6000,
+        image: "IMG-20260902-WA0007.jpg",
+        featured: false,
+        colors: [
+            { name: "Black", value: "#000000" },
+            { name: "Red", value: "#df1919" },
+               { name: "Blue", value: "#0026ff" },
+            { name: "White", value: "#ffffff" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 86,
+        name: "Long Maxi Skirt",
+        category: "Fashion",
+        price: 5500,
+        image: "IMG-20261110-WA0038.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 87,
+        name: "Led Strip Light",
+        category: "Household",
+        price: 6500,
+        image: "IMG-20261107-WA0025.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 88,
+        name: "4-in-1 Perfume Se",
+        category: "Health & Beauty",
+        price: 8000,
+        image: "IMG-20261117-WA0001.jpg",
+        featured: false,
+        colors: [
+            { name: "Women Set", value: "#ff5e91" },
+            { name: "Men Set", value: "#423ffd" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 89,
+        name: "Mini Hamper",
+        category: "Gifts",
+        price: 2500,
+        image: "IMG-20261112-WA0082.jpg",
+        featured: false,
+        colors: [
+            { name: "White", value: "#ffffff" },
+             { name: "Red", value: "#f10b0b" },
+              { name: "Blue", value: "#0e57f5" },
+               { name: "Yellow", value: "#ffe600" },
+                { name: "Black", value: "#070707" },
+                 { name: "Green", value: "#46f523" },
+                  { name: "Purple", value: "#ce16f3" },
+                   { name: "Orange", value: "#ff9900" },
+            { name: "Pink", value: "#f29ab6" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 90,
+        name: "Tote Bag",
+        category: "Fashion",
+        price: 8000,
+        image: "IMG_9108.JPG",
+        featured: false,
+        colors: [
+            { name: "Cream", value: "#ead8bd" },
+             { name: "Brown", value: "#b35134" },
+              { name: "Light Blue", value: "#8cf1f8" },
+               { name: "Black", value: "#000000" },
+            { name: "Pink", value: "#f29ab6" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 91,
+        name: "Knuckles Ring",
+        category: "Jewelry",
+        price: 3000,
+        image: "IMG_9061.JPG",
+        featured: false,
+        colors: [
+            { name: "Silver", value: "#c5d4d4" },
+            { name: "Gold", value: "#d7a93c" }
+         
+        ],
+        sizes: []
+    },
+
+    {
+        id: 92,
+        name: "Lip Combo Set",
+        category: "Health & Beauty",
+        price: 9500,
+        image: "IMG-20261023-WA0043.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 93,
+        name: "Plain Tee Shirt",
+        category: "Fashion",
+        price: 16500,
+        image: "IMG-20261027-WA0108.jpg",
+        featured: false,
+        colors: [
+            { name: "Black", value: "#111111" },
+            { name: "White", value: "#ffffff" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 94,
+        name: "G-Shock Wristwatch",
+        category: "Accessoies",
+        price: 22500,
+        image: "IMG-20261029-WA0010.jpg",
+        featured: false,
+        colors: [
+            { name: "Color Of Your Choice", value: "#ffffff" },
+        ],
+        sizes: []
+    },
+
+    {
+        id: 95,
+        name: "Hand Cream",
+        category: "Health & Beauty",
+        price: 650,
+        image: "IMG-20260921-WA0028.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 96,
+        name: "Tripod With Light",
+        category: "Gadgets",
+        price: 8000,
+        image: "IMG-20261109-WA0036.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 97,
+        name: "Tripod Stand",
+        category: "Gadgets",
+        price: 8500,
+        image: "IMG-20260722-WA0041.jpg",
+        featured: false,
+        colors: [],
+        sizes: []
+    },
+
+    {
+        id: 98,
+        name: "Lip Tint",
+        category: "Health & Beauty",
+        price: 1500,
+        image: "IMG-20260704-WA0024.jpg",
+        featured: false,
+        colors: [
+
+        ],
+        sizes: []
+    },
+
+    {
+        id: 99,
+        name: "3-in-1 claw clip",
+        category: "Accessories",
+        price: 2200,
+        image: "IMG-20261012-WA0008.jpg",
+        featured: false,
+        colors: [
+            { name: "Purple", value: "#b99bd8" },
+              { name: "White", value: "#ffffff" },
+             { name: "Red", value: "#f10b0b" },
+              { name: "Blue", value: "#0e57f5" },
+               { name: "Yellow", value: "#ffe600" },
+                { name: "Black", value: "#070707" },
+                 { name: "Green", value: "#46f523" },
+                   { name: "Orange", value: "#ff9900" },
+            { name: "Pink", value: "#f29ab6" }
+        ],
+        sizes: []
+    },
+
+    {
+        id: 100,
+        name: "Richard Mille Wristwatch",
+        category: "Accessories",
+        price: 20000,
+        image: "IMG-20261120-WA0029.jpg",
+        featured: false,
+        colors: [
+              { name: "White", value: "#ffffff" },
+             { name: "Red", value: "#f10b0b" },
+              { name: "Blue", value: "#0e57f5" },
+               { name: "Light Blue", value: "#80a8ff" },
+               { name: "Yellow", value: "#ffe600" },
+                { name: "Black", value: "#070707" },
+                 { name: "Green", value: "#46f523" },
+                   { name: "Orange", value: "#ff9900" },
+            
+        ],
+        sizes: []
+    }
+];
+
+
+/* =========================================
+   CART
+========================================= */
+
+let cart = [];
+try {
+    const saved = JSON.parse(localStorage.getItem("elAestheticsCart"));
+    if (Array.isArray(saved)) cart = saved;
+} catch (error) {
+    console.warn("Saved bag could not be read", error);
+}
+
+
+/* =========================================
+   SELECTED OPTIONS
+========================================= */
+
+const selectedOptions = {};
+
+
+/* =========================================
+   MONEY
+========================================= */
+
+function formatMoney(amount) {
+    return "₦" + Number(amount).toLocaleString("en-NG");
+}
+
+
+/* =========================================
+   PRODUCT OPTIONS
+========================================= */
+
+function setupProductOptions(product) {
+
+    if (!selectedOptions[product.id]) {
+
+        selectedOptions[product.id] = {
+
+            color:
+                product.colors && product.colors.length
+                    ? product.colors[0].name
+                    : "",
+
+            size:
+                product.sizes && product.sizes.length
+                    ? product.sizes[0]
+                    : ""
+        };
+    }
+}
+
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+function createProductCard(product) {
+
+    setupProductOptions(product);
+
+    const options = selectedOptions[product.id];
+
+    let colorHTML = "";
+
+    if (product.colors && product.colors.length) {
+
+        colorHTML = `
+            <div class="product-option">
+
+                <span class="option-title">
+                    Color:
+                    <strong class="selected-color-name">
+                        ${options.color}
+                    </strong>
+                </span>
+
+                <div class="color-options">
+
+                    ${product.colors.map(color => `
+                        <button
+                            type="button"
+                            class="color-swatch ${
+                                options.color === color.name
+                                    ? "selected"
+                                    : ""
+                            }"
+                            data-color="${color.name}"
+                            title="${color.name}"
+                            aria-label="${color.name}"
+                            style="background-color:${color.value};"
+                            onclick="selectColor(
+                                '${product.id}',
+                                '${color.name.replace(/'/g, "\\'")}'
+                            )"
+                        ></button>
+                    `).join("")}
+
+                </div>
+
+            </div>
+        `;
+    }
+
+
+    let sizeHTML = "";
+
+    if (product.sizes && product.sizes.length) {
+
+        sizeHTML = `
+            <div class="product-option">
+
+                <span class="option-title">
+                    Size:
+                    <strong class="selected-size-name">
+                        ${options.size}
+                    </strong>
+                </span>
+
+                <div class="size-options">
+
+                    ${product.sizes.map(size => `
+                        <button
+                            type="button"
+                            class="size-button ${
+                                String(options.size) === String(size)
+                                    ? "selected"
+                                    : ""
+                            }"
+                            data-size="${size}"
+                            onclick="selectSize(
+                                '${product.id}',
+                                '${size}'
+                            )"
+                        >
+                            ${size}
+                        </button>
+                    `).join("")}
+
+                </div>
+
+            </div>
+        `;
+    }
+
+
+    return `
+        <article
+            class="product-card"
+            data-product-id="${product.id}"
+        >
+
+            <div class="product-image">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                >
+
+            </div>
+
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    ${product.category}
+                </span>
+
+                <h3 class="product-name">
+                    ${product.name}
+                </h3>
+
+                ${colorHTML}
+
+                ${sizeHTML}
+
+                <div class="product-bottom">
+
+                    <strong class="product-price">
+                        ${formatMoney(product.price)}
+                    </strong>
+
+                    <button
+                        class="add-button"
+                        onclick="addToCart('${product.id}')"
+                    >
+                        Add to cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+    `;
+}
+
+
+/* =========================================
+   SELECT COLOR
+========================================= */
+
+function selectColor(productId, color) {
+
+    if (!selectedOptions[productId]) {
+        selectedOptions[productId] = {};
+    }
+
+    selectedOptions[productId].color = color;
+
+    document
+        .querySelectorAll(
+            `[data-product-id="${productId}"]`
+        )
+        .forEach(card => {
+
+            card
+                .querySelectorAll(".color-swatch")
+                .forEach(button => {
+
+                    button.classList.toggle(
+                        "selected",
+                        button.dataset.color === color
+                    );
+
+                });
+
+            const name =
+                card.querySelector(
+                    ".selected-color-name"
+                );
+
+            if (name) {
+                name.textContent = color;
+            }
+        });
+}
+
+
+/* =========================================
+   SELECT SIZE
+========================================= */
+
+function selectSize(productId, size) {
+
+    if (!selectedOptions[productId]) {
+        selectedOptions[productId] = {};
+    }
+
+    selectedOptions[productId].size = size;
+
+    document
+        .querySelectorAll(
+            `[data-product-id="${productId}"]`
+        )
+        .forEach(card => {
+
+            card
+                .querySelectorAll(".size-button")
+                .forEach(button => {
+
+                    button.classList.toggle(
+                        "selected",
+                        button.dataset.size === size
+                    );
+
+                });
+
+            const name =
+                card.querySelector(
+                    ".selected-size-name"
+                );
+
+            if (name) {
+                name.textContent = size;
+            }
+        });
+}
+
+
+/* =========================================
+   DISPLAY PRODUCTS
+========================================= */
+
+function displayProducts(list, elementId) {
+
+    const container =
+        document.getElementById(elementId);
+
+    if (!container) return;
+
+    if (!list.length) {
+
+        container.innerHTML = `
+            <p style="
+                grid-column:1/-1;
+                text-align:center;
+                padding:50px;
+                color:var(--muted);
+            ">
+                No items found ♡
+            </p>
+        `;
+
+        return;
+    }
+
+    container.innerHTML =
+        list.map(createProductCard).join("");
+}
+
+
+/* =========================================
+   INITIAL PRODUCTS
+========================================= */
+
+displayProducts(
+    products.filter(product => product.featured),
+    "featuredProducts"
+);
+
+displayProducts(
+    products,
+    "productGrid"
+);
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+const searchInput =
+    document.getElementById("searchInput");
+
+let currentCategory = "All";
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        "input",
+        applyFilters
+    );
+}
+
+
+function applyFilters() {
+
+    const search =
+        searchInput
+            ? searchInput.value
+                .toLowerCase()
+                .trim()
+            : "";
+
+    const filtered =
+        products.filter(product => {
+
+            const matchesSearch =
+                product.name
+                    .toLowerCase()
+                    .includes(search)
+                ||
+                product.category
+                    .toLowerCase()
+                    .includes(search);
+
+            const matchesCategory =
+                currentCategory === "All"
+                ||
+                product.category === currentCategory;
+
+            return matchesSearch && matchesCategory;
+        });
+
+    displayProducts(
+        filtered,
+        "productGrid"
+    );
+}
+
+
+/* =========================================
+   FILTERS
+========================================= */
+
+document
+    .querySelectorAll(".filter")
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                document
+                    .querySelectorAll(".filter")
+                    .forEach(btn => {
+                        btn.classList.remove("active");
+                    });
+
+                button.classList.add("active");
+
+                currentCategory =
+                    button.dataset.category;
+
+                applyFilters();
+            }
+        );
+    });
+
+
+/* =========================================
+   CATEGORY CARDS
+========================================= */
+
+document
+    .querySelectorAll(".category-card")
+    .forEach(card => {
+
+        card.addEventListener(
+            "click",
+            () => {
+
+                currentCategory =
+                    card.dataset.category;
+
+                document
+                    .querySelectorAll(".filter")
+                    .forEach(button => {
+
+                        button.classList.toggle(
+                            "active",
+                            button.dataset.category ===
+                            currentCategory
+                        );
+
+                    });
+
+                applyFilters();
+
+                document
+                    .getElementById("shop")
+                    ?.scrollIntoView({
+                        behavior: "smooth"
+                    });
+            }
+        );
+    });
+
+
+/* =========================================
+   ADDED TO BAG POPUP
+========================================= */
+
+function showBagPopup(productName) {
+
+    const oldPopup =
+        document.querySelector(".bag-popup");
+
+    if (oldPopup) {
+        oldPopup.remove();
+    }
+
+    const popup =
+        document.createElement("div");
+
+    popup.className = "bag-popup";
+
+    popup.innerHTML = `
+        <span class="bag-popup-icon">🛍️</span>
+
+        <span>
+            ${productName} added to your bag ♡
+        </span>
+    `;
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => {
+        popup.remove();
+    }, 2500);
+}
+
+
+/* =========================================
+   CART BOUNCE
+========================================= */
+
+function bounceCartButton() {
+
+    const cartButton =
+        document.getElementById("cartButton");
+
+    if (!cartButton) return;
+
+    cartButton.classList.remove("cart-bounce");
+
+    void cartButton.offsetWidth;
+
+    cartButton.classList.add("cart-bounce");
+
+    setTimeout(() => {
+        cartButton.classList.remove("cart-bounce");
+    }, 600);
+}
+
+
+/* =========================================
+   ADD TO CART
+========================================= */
+
+function addToCart(productId) {
+
+    const product =
+        products.find(
+            product =>
+                product.id == productId
+        );
+
+    if (!product) return;
+
+    setupProductOptions(product);
+
+    const options =
+        selectedOptions[productId];
+
+    const selectedColor =
+        options.color || "";
+
+    const selectedSize =
+        options.size || "";
+
+    const cartKey =
+        `${productId}-${selectedColor}-${selectedSize}`;
+
+    const existing =
+        cart.find(
+            item =>
+                item.key === cartKey
+        );
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+            key: cartKey,
+            id: productId,
+            color: selectedColor,
+            size: selectedSize,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+
+    updateCart();
+
+    showBagPopup(product.name);
+
+    bounceCartButton();
+
+    openCart();
+}
+
+
+/* =========================================
+   REMOVE
+========================================= */
+
+function removeFromCart(cartKey) {
+
+    cart =
+        cart.filter(
+            item =>
+                item.key !== cartKey
+        );
+
+    saveCart();
+
+    updateCart();
+}
+
+
+/* =========================================
+   QUANTITY
+========================================= */
+
+function changeQuantity(cartKey, amount) {
+
+    const item =
+        cart.find(
+            item =>
+                item.key === cartKey
+        );
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+
+        removeFromCart(cartKey);
+
+        return;
+    }
+
+    saveCart();
+
+    updateCart();
+}
+
+
+/* =========================================
+   UPDATE CART
+========================================= */
+
+function updateCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    const count =
+        document.getElementById("cartCount");
+
+    const totalElement =
+        document.getElementById("cartTotal");
+
+    if (
+        !container ||
+        !count ||
+        !totalElement
+    ) return;
+
+    let total = 0;
+    let quantity = 0;
+
+    if (!cart.length) {
+
+        container.innerHTML = `
+            <p class="empty-cart">
+                Your shopping bag is empty ♡
+            </p>
+        `;
+
+    } else {
+
+        container.innerHTML = "";
+
+        cart.forEach(item => {
+
+            const product =
+                products.find(
+                    product =>
+                        product.id == item.id
+                );
+
+            if (!product) return;
+
+            quantity += item.quantity;
+
+            total +=
+                product.price *
+                item.quantity;
+
+            let optionsHTML = "";
+
+            if (item.color) {
+                optionsHTML +=
+                    `<div>Color: ${item.color}</div>`;
+            }
+
+            if (item.size) {
+                optionsHTML +=
+                    `<div>Size: ${item.size}</div>`;
+            }
+
+            container.innerHTML += `
+                <div class="cart-item">
+
+                    <div class="cart-item-image">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                        >
+
+                    </div>
+
+                    <div>
+
+                        <div class="cart-item-name">
+                            ${product.name}
+                        </div>
+
+                        <div class="cart-item-price">
+                            ${formatMoney(product.price)}
+                        </div>
+
+                        <div class="cart-options">
+                            ${optionsHTML}
+                        </div>
+
+                        <div class="quantity">
+
+                            <button
+                                onclick="
+                                    changeQuantity(
+                                        '${item.key}',
+                                        -1
+                                    )
+                                "
+                            >
+                                −
+                            </button>
+
+                            <span>
+                                ${item.quantity}
+                            </span>
+
+                            <button
+                                onclick="
+                                    changeQuantity(
+                                        '${item.key}',
+                                        1
+                                    )
+                                "
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="remove-item"
+                        onclick="
+                            removeFromCart(
+                                '${item.key}'
+                            )
+                        "
+                    >
+                        Remove
+                    </button>
+
+                </div>
+            `;
+        });
+    }
+
+    count.textContent = quantity;
+
+    totalElement.textContent =
+        formatMoney(total);
+}
+
+
+/* =========================================
+   SAVE CART
+========================================= */
+
+function saveCart() {
+
+    localStorage.setItem(
+        "elAestheticsCart",
+        JSON.stringify(cart)
+    );
+}
+
+
+/* =========================================
+   CART OPEN / CLOSE
+========================================= */
+
+const cartSidebar =
+    document.getElementById("cartSidebar");
+
+const cartOverlay =
+    document.getElementById("cartOverlay");
+
+
+function openCart() {
+
+    if (!cartSidebar || !cartOverlay)
+        return;
+
+    cartSidebar.classList.add("open");
+
+    cartOverlay.classList.add("show");
+}
+
+
+function closeCart() {
+
+    if (!cartSidebar || !cartOverlay)
+        return;
+
+    cartSidebar.classList.remove("open");
+
+    cartOverlay.classList.remove("show");
+}
+
+
+document
+    .getElementById("cartButton")
+    ?.addEventListener(
+        "click",
+        openCart
+    );
+
+
+document
+    .getElementById("closeCart")
+    ?.addEventListener(
+        "click",
+        closeCart
+    );
+
+
+cartOverlay?.addEventListener(
+    "click",
+    closeCart
+);
+
+
+
+/* =========================================
+   DELIVERY AREAS
+========================================= */
+
+const deliveryAreas = {
+    "Ekiti": ["Ado Ekiti", "Efon", "Ekiti East", "Ekiti South-West", "Ekiti West", "Emure", "Gbonyin", "Ido/Osi", "Ijero", "Ikere", "Ikole", "Ilejemeje", "Irepodun/Ifelodun", "Ise/Orun", "Moba", "Oye"],
+
+    "Kaduna": ["Birnin Gwari", "Chikun", "Giwa", "Igabi", "Ikara", "Jaba", "Jema'a", "Kachia", "Kaduna North", "Kaduna South", "Kagarko", "Kajuru", "Kaura", "Kauru", "Kubau", "Kudan", "Lere", "Makarfi", "Sabon Gari", "Sanga", "Soba", "Zangon Kataf", "Zaria"],
+
+    "Kogi": ["Adavi", "Ajaokuta", "Ankpa", "Bassa", "Dekina", "Ibaji", "Idah", "Igalamela-Odolu", "Ijumu", "Kabba/Bunu", "Kogi", "Lokoja", "Mopa-Muro", "Ofu", "Ogori/Magongo", "Okehi", "Okene", "Olamaboro", "Omala", "Yagba East", "Yagba West"],
+
+    "Kwara": ["Asa", "Baruten", "Edu", "Ekiti", "Ifelodun", "Ilorin East", "Ilorin South", "Ilorin West", "Irepodun", "Isin", "Kaiama", "Moro", "Offa", "Oke Ero", "Oyun", "Pategi"],
+
+    "Lagos": ["Agege", "Ajeromi-Ifelodun", "Alimosho", "Amuwo-Odofin", "Apapa", "Badagry", "Epe", "Eti-Osa", "Ibeju-Lekki", "Ifako-Ijaiye", "Ikeja", "Ikorodu", "Kosofe", "Lagos Island", "Lagos Mainland", "Mushin", "Ojo", "Oshodi-Isolo", "Shomolu", "Surulere"],
+
+    "Niger": ["Agaie", "Agwara", "Bida", "Borgu", "Bosso", "Chanchaga", "Edati", "Gbako", "Gurara", "Katcha", "Kontagora", "Lapai", "Lavun", "Magama", "Mariga", "Mashegu", "Mokwa", "Moya", "Paikoro", "Rafi", "Rijau", "Shiroro", "Suleja", "Tafa", "Wushishi"],
+
+    "Ogun": ["Abeokuta North", "Abeokuta South", "Ado-Odo/Ota", "Egbado North", "Egbado South", "Ewekoro", "Ifo", "Ijebu East", "Ijebu North", "Ijebu North East", "Ijebu Ode", "Ikenne", "Imeko-Afon", "Ipokia", "Obafemi-Owode", "Odeda", "Odogbolu", "Ogun Waterside", "Remo North", "Shagamu"],
+
+    "Ondo": ["Akoko North-East", "Akoko North-West", "Akoko South-East", "Akoko South-West", "Akure North", "Akure South", "Ese Odo", "Idanre", "Ifedore", "Ilaje", "Ile Oluji/Okeigbo", "Irele", "Odigbo", "Okitipupa", "Ondo East", "Ondo West", "Ose", "Owo"],
+
+    "Osun": ["Aiyedaade", "Aiyedire", "Atakunmosa East", "Atakunmosa West", "Boluwaduro", "Boripe", "Ede North", "Ede South", "Egbedore", "Ejigbo", "Ife Central", "Ife East", "Ife North", "Ife South", "Ifedayo", "Ifelodun", "Ila", "Ilesa East", "Ilesa West", "Irepodun", "Irewole", "Isokan", "Iwo", "Obokun", "Odo Otin", "Ola Oluwa", "Olorunda", "Oriade", "Orolu", "Osogbo"],
+
+    "Oyo": ["Afijio", "Akinyele", "Atiba", "Atisbo", "Egbeda", "Ibadan North", "Ibadan North-East", "Ibadan North-West", "Ibadan South-East", "Ibadan South-West", "Ibarapa Central", "Ibarapa East", "Ibarapa North", "Ido", "Irepo", "Iseyin", "Itesiwaju", "Iwajowa", "Kajola", "Lagelu", "Ogbomoso North", "Ogbomoso South", "Ogo Oluwa", "Olorunsogo", "Oluyole", "Ona Ara", "Orelope", "Ori Ire", "Oyo East", "Oyo West", "Saki East", "Saki West", "Surulere"],
+
+    "FCT": ["Abaji", "Bwari", "Gwagwalada", "Kuje", "Kwali", "Municipal Area Council"],
+
+    "Edo": ["Akoko-Edo", "Egor", "Esan Central", "Esan North-East", "Esan South-East", "Esan West", "Etsako Central", "Etsako East", "Etsako West", "Igueben", "Ikpoba-Okha", "Oredo", "Orhionmwon", "Ovia North-East", "Ovia South-West", "Owan East", "Owan West", "Uhunmwonde"]
+};
+
+
+/* =========================================
+   STATE AND LGA DROPDOWNS
+========================================= */
+
+const deliveryState = document.getElementById("deliveryState");
+const deliveryLga = document.getElementById("deliveryLga");
+const lgaList = document.getElementById("lgaList");
+
+const ALL_STATES = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+
+if (deliveryState && deliveryLga) {
+    deliveryState.innerHTML = '<option value="">Select your state</option>';
+    ALL_STATES.forEach(state => {
+        deliveryState.add(new Option(state === "FCT" ? "Abuja (FCT)" : state, state));
+    });
+
+    // Suggestions appear for states we have a list for; others can be typed
+    deliveryState.addEventListener("change", function () {
+        deliveryLga.value = "";
+        lgaList.replaceChildren(...(deliveryAreas[this.value] || []).map(lga => new Option(lga)));
+    });
+}
+
+/* =========================================
+   CHECKOUT
+========================================= */
+
+/* Delivery fees in naira. Put your prices here, e.g. within: 2000.
+   While a fee is null, it is confirmed on WhatsApp. */
+const DELIVERY_FEES = { pickup: 0, within: null, outside: null };
+const DELIVERY_LABELS = { pickup: "Pick up", within: "Delivery within Ekiti", outside: "Delivery outside Ekiti" };
+const deliveryOption = document.getElementById("deliveryOption");
+
+function deliveryFeeText(option) {
+    if (option === "pickup") return "Free";
+    return DELIVERY_FEES[option] === null ? "To be confirmed" : formatMoney(DELIVERY_FEES[option]);
+}
+
+// Pick up needs no address, so hide those fields
+deliveryOption?.addEventListener("change", function () {
+    ["deliveryState", "deliveryLga", "deliveryTown", "deliveryAddress"].forEach(id => {
+        const field = document.getElementById(id);
+        field.closest(".form-group").style.display = this.value === "pickup" ? "none" : "";
+        field.required = this.value !== "pickup";
+    });
+    // "Within state" means Ekiti; "outside state" means anywhere else
+    const within = this.value === "within";
+    const before = deliveryState.value;
+    [...deliveryState.options].forEach(o => {
+        o.disabled = (within && o.value !== "Ekiti") || (this.value === "outside" && o.value === "Ekiti");
+    });
+    if (within) deliveryState.value = "Ekiti";
+    else if (this.value === "outside" && before === "Ekiti") deliveryState.value = "";
+    if (deliveryState.value !== before) deliveryState.dispatchEvent(new Event("change"));
+
+    updateCheckout();
+});
+
+const checkoutModal = document.getElementById("checkoutModal");
+
+function openCheckout() {
+
+    if (!cart.length) {
+        alert("Your shopping bag is empty ♡");
+        return;
+    }
+
+    updateCheckout();
+    checkoutModal?.classList.add("show");
+}
+
+function closeCheckout() {
+    checkoutModal?.classList.remove("show");
+}
+
+document.getElementById("checkoutButton")?.addEventListener("click", openCheckout);
+document.getElementById("closeCheckout")?.addEventListener("click", closeCheckout);
+
+
+/* =========================================
+   CHECKOUT SUMMARY
+========================================= */
+
+function updateCheckout() {
+
+    const container = document.getElementById("checkoutItems");
+    const totalElement = document.getElementById("checkoutTotal");
+
+    if (!container || !totalElement) return;
+
+    let total = 0;
+    container.innerHTML = "";
+
+    cart.forEach(item => {
+
+        const product = products.find(product => product.id == item.id);
+        if (!product) return;
+
+        const itemTotal = product.price * item.quantity;
+        total += itemTotal;
+
+        let options = "";
+
+        if (item.color) options += `Color: ${item.color}`;
+
+        if (item.size) {
+            if (options) options += " • ";
+            options += `Size: ${item.size}`;
+        }
+
+        container.innerHTML += `
+            <div class="summary-line">
+                <span>
+                    <strong>${product.name}</strong>
+                    × ${item.quantity}
+                    ${options ? `<small>${options}</small>` : ""}
+                </span>
+                <strong>${formatMoney(itemTotal)}</strong>
+            </div>
+        `;
+    });
+
+    const option = deliveryOption?.value;
+    if (option) {
+        container.innerHTML += `<div class="summary-line"><span>${DELIVERY_LABELS[option]}</span><strong>${deliveryFeeText(option)}</strong></div>`;
+        total += DELIVERY_FEES[option] || 0;
+    }
+
+    totalElement.textContent = formatMoney(total) + (option && DELIVERY_FEES[option] === null ? " + delivery" : "");
+}
+
+
+/* =========================================
+   ORDER NUMBER
+========================================= */
+
+function generateOrderNumber() {
+
+    const random = Math.floor(100000 + Math.random() * 900000);
+
+    return `EAN-${random}`;
+}
+
+
+
+/* =========================================
+   WHATSAPP CHECKOUT
+========================================= */
+
+const checkoutForm = document.getElementById("checkoutForm");
+
+if (checkoutForm) {
+
+    checkoutForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        if (!cart.length) {
+            alert("Your cart is empty ♡");
+            return;
+        }
+
+        const name = document.getElementById("customerName").value.trim();
+        const phone = document.getElementById("customerPhone").value.trim();
+        const address = document.getElementById("deliveryAddress").value.trim();
+        const city = document.getElementById("deliveryTown").value.trim();
+        const note = document.getElementById("customerNote").value.trim();
+
+        const state = deliveryState?.value || "";
+        const lga = deliveryLga?.value.trim() || "";
+
+        const option = deliveryOption.value;
+
+        if (!name || !phone || !option || (option !== "pickup" && (!address || !city || !state || !lga))) {
+            alert("Please complete all your delivery details ♡");
+            return;
+        }
+
+        const stateName = state === "FCT" ? "Abuja (FCT)" : state;
+        const orderNumber = generateOrderNumber();
+
+        let total = 0;
+
+        let message = "🛍️ *NEW ORDER — EL AESTHETICS NG*\n\n";
+
+        message += `📋 *Order No:* ${orderNumber}\n`;
+        message += `👤 *Customer:* ${name}\n`;
+        message += `📞 *Phone:* ${phone}\n`;
+
+        message += `\n🚚 *${DELIVERY_LABELS[option]}*\n`;
+
+        if (option !== "pickup") {
+            message += `State: ${stateName}\n`;
+            message += `LGA: ${lga}\n`;
+            message += `Town/City: ${city}\n`;
+            message += `Address: ${address}\n`;
+        }
+
+        message += "\n🛒 *ORDER DETAILS*\n";
+        message += "━━━━━━━━━━━━━━━\n";
+
+        cart.forEach(item => {
+
+            const product = products.find(product => product.id == item.id);
+
+            if (!product) return;
+
+            const itemTotal = product.price * item.quantity;
+            total += itemTotal;
+
+            message += `• ${product.name} × ${item.quantity}`;
+
+            if (item.color) message += ` | Color: ${item.color}`;
+            if (item.size) message += ` | Size: ${item.size}`;
+
+            message += ` — ${formatMoney(itemTotal)}\n`;
+
+        });
+
+        message += "\n━━━━━━━━━━━━━━━\n";
+        message += `🚚 Delivery fee: ${deliveryFeeText(option)}\n`;
+        total += DELIVERY_FEES[option] || 0;
+        message += `💰 *TOTAL: ${formatMoney(total)}${DELIVERY_FEES[option] === null ? " + delivery" : ""}*\n`;
+        message += `\n🏦 Payment: bank transfer (OPay). I will attach my receipt.\n`;
+
+        if (note) {
+            message += `\n📝 *Customer Note:* ${note}\n`;
+        }
+
+        message += "\nThank you for shopping with El Aesthetics NG ♡";
+
+        // EL AESTHETICS NG WHATSAPP LINK
+        const WHATSAPP_NUMBER = "2347025993775";
+
+        const whatsappURL = "https://wa.me/2347025993775"
+        // OPEN WHATSAPP WITH CUSTOMER ORDER
+        const sendOrder = text => {
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+        };
+
+        if (event.submitter?.id !== "paystackButton") {
+            sendOrder(message);
+            return;
+        }
+
+        const email = document.getElementById("customerEmail").value.trim();
+        if (!email) {
+            alert("Please enter your email to pay with Paystack ♡");
+            return;
+        }
+        if (typeof PaystackPop === "undefined") {
+            alert("Paystack payment is switched off in this preview. It needs your hosted website.");
+            return;
+        }
+
+        // Items only: delivery fees are agreed on WhatsApp
+        const itemsTotal = total - (DELIVERY_FEES[option] || 0);
+
+        new PaystackPop().newTransaction({
+            key: PAYSTACK_PUBLIC_KEY,
+            email: email,
+            amount: Math.round(itemsTotal * 100), // kobo
+            reference: `${orderNumber}-${Date.now()}`,
+            onSuccess: transaction => sendOrder(message.replace(
+                "🏦 Payment: bank transfer (OPay). I will attach my receipt.",
+                `💳 Paid with Paystack (items): ${formatMoney(itemsTotal)}\nReference: ${transaction.reference}`
+            )),
+            onCancel: () => alert("Payment not completed ♡")
+        });
+
+    });
+
+}
+
+
+
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+const themeButton =
+    document.getElementById(
+        "themeButton"
+    );
+
+
+const savedTheme =
+    localStorage.getItem(
+        "elAestheticsTheme"
+    );
+
+
+if (savedTheme === "dark") {
+
+    document.body.classList.add("dark");
+
+    if (themeButton) {
+        themeButton.textContent = "☀";
+    }
+}
+
+
+themeButton?.addEventListener(
+    "click",
+    () => {
+
+        document.body.classList.toggle(
+            "dark"
+        );
+
+        const dark =
+            document.body.classList.contains(
+                "dark"
+            );
+
+        themeButton.textContent =
+            dark ? "☀" : "☾";
+
+        localStorage.setItem(
+            "elAestheticsTheme",
+            dark
+                ? "dark"
+                : "light"
+        );
+    }
+);
+
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+const menuButton =
+    document.getElementById(
+        "menuButton"
+    );
+
+const navigation =
+    document.getElementById(
+        "navigation"
+    );
+
+
+if (menuButton && navigation) {
+
+    menuButton.addEventListener(
+        "click",
+        () => {
+
+            navigation.classList.toggle(
+                "show"
+            );
+        }
+    );
+
+
+    navigation
+        .querySelectorAll("a")
+        .forEach(link => {
+
+            link.addEventListener(
+                "click",
+                () => {
+
+                    navigation.classList.remove(
+                        "show"
+                    );
+                }
+            );
+        });
+}
+
+
+/* =========================================
+   CUTE TAP EFFECT
+========================================= */
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        const effect =
+            document.createElement("div");
+
+        effect.className =
+            "tap-effect";
+
+        effect.textContent = "✦";
+
+        effect.style.left =
+            event.clientX + "px";
+
+        effect.style.top =
+            event.clientY + "px";
+
+        document.body.appendChild(
+            effect
+        );
+
+        setTimeout(() => {
+            effect.remove();
+        }, 700);
+    }
+);
+
+
+/* =========================================
+   INITIAL CART
+========================================= */
+
+updateCart();
+
+/* =========================================
+   PRODUCTS FROM THE ADMIN DASHBOARD
+   (the list above is used if this fails)
+========================================= */
+if (window.SUPABASE_URL && !SUPABASE_URL.includes("PASTE")) {
+    fetch(`${SUPABASE_URL}/rest/v1/products?select=*&visible=eq.true&order=id`, {
+        headers: { apikey: SUPABASE_KEY }
+    })
+        .then(response => response.ok ? response.json() : Promise.reject(response.status))
+        .then(list => {
+            list = list.map(p => ({
+                ...p,
+                image: p.image_url || p.image || "",
+                colors: (p.colors || []).map(c => ({ name: c.name, value: c.hex || c.value || "#ccc" })),
+                sizes: p.sizes || [],
+                featured: !!p.featured,
+                sold_out: !!p.sold_out
+            }));
+            products.splice(0, products.length, ...list);
+            displayProducts(products.filter(p => p.featured), "featuredProducts");
+            applyFilters();
+            cart = cart.filter(item => products.some(p => p.id === item.id && !p.sold_out));
+            saveCart();
+            updateCart();
+        })
+        .catch(error => console.error("Could not load products:", error));
+} else {
+    cart = cart.filter(item => products.some(p => p.id === item.id && !p.sold_out));
+    updateCart();
+}
+
+/* =========================================
+   EXTRA FEATURES: sort, favourites, photo zoom, share, back to top
+========================================= */
+let favourites = [], favouritesOnly = false, sortOrder = "";
+try { favourites = JSON.parse(localStorage.getItem("elFavourites")) || []; } catch (error) {}
+
+const drawCards = displayProducts;
+displayProducts = function (list, elementId) {
+    let shown = [...list];
+    if (elementId === "productGrid") {
+        if (favouritesOnly) shown = shown.filter(p => favourites.includes(p.id));
+        if (sortOrder) shown.sort((a, b) => sortOrder === "low" ? a.price - b.price : b.price - a.price);
+    }
+    drawCards(shown, elementId);
+    const box = document.getElementById(elementId);
+    if (!box || !shown.length) return;
+    [...box.children].forEach((card, i) => {
+        const id = shown[i].id;
+        const heart = document.createElement("button");
+        heart.type = "button";
+        heart.className = "heart";
+        heart.setAttribute("aria-label", "Save to favourites");
+        heart.textContent = favourites.includes(id) ? "♥" : "♡";
+        heart.onclick = () => {
+            favourites = favourites.includes(id) ? favourites.filter(f => f !== id) : [...favourites, id];
+            try { localStorage.setItem("elFavourites", JSON.stringify(favourites)); } catch (error) {}
+            displayProducts(products.filter(p => p.featured), "featuredProducts");
+            applyFilters();
+        };
+        card.style.position = "relative";
+        card.appendChild(heart);
+        if (shown[i].sold_out) {
+            const add = card.querySelector('[onclick*="addToCart"]');
+            if (add) { add.disabled = true; add.textContent = "Sold out"; add.style.opacity = "0.5"; }
+        }
+    });
+};
+
+const tools = document.createElement("div");
+tools.className = "shop-tools";
+tools.innerHTML = '<select aria-label="Sort by price"><option value="">Sort by</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><button type="button">♡ Favourites</button>';
+document.getElementById("productGrid").before(tools);
+tools.querySelector("select").onchange = e => { sortOrder = e.target.value; applyFilters(); };
+tools.querySelector("button").onclick = e => {
+    favouritesOnly = !favouritesOnly;
+    e.target.textContent = favouritesOnly ? "Show all items" : "♡ Favourites";
+    applyFilters();
+};
+
+const zoom = document.createElement("div");
+zoom.className = "zoom";
+zoom.innerHTML = '<img alt="Product photo">';
+zoom.onclick = () => zoom.classList.remove("open");
+document.body.appendChild(zoom);
+["featuredProducts", "productGrid"].forEach(id => {
+    document.getElementById(id)?.addEventListener("click", e => {
+        if (e.target.tagName !== "IMG") return;
+        zoom.firstChild.src = e.target.src;
+        zoom.classList.add("open");
+    });
+});
+
+const floating = document.createElement("div");
+floating.className = "floating";
+floating.innerHTML = `<button type="button" aria-label="Back to top">↑</button><button type="button" aria-label="Share shop">⤴</button><a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">Chat</a>`;
+document.body.appendChild(floating);
+const [topButton, shareButton] = floating.querySelectorAll("button");
+topButton.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+shareButton.onclick = () => {
+    const link = location.href.split("#")[0];
+    if (navigator.share) navigator.share({ title: "El Aesthetics NG", url: link }).catch(() => {});
+    else window.open(`https://wa.me/?text=${encodeURIComponent(link)}`, "_blank");
+};
+
+displayProducts(products.filter(p => p.featured), "featuredProducts");
+applyFilters();
+
+</script>
+
+</body>
+</html>
