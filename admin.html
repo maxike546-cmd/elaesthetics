@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Aesthetics NG Admin</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f29ab6;--deep:#e0719a;--cream:#fff8f3;--lav:#e9defa;--ink:#3b2a2f;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Poppins',system-ui,sans-serif;background:linear-gradient(180deg,var(--cream),#fdeef4);color:var(--ink);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0}
+input,select,textarea{font-family:inherit;width:100%;padding:11px 13px;border:1.5px solid #f3d3df;border-radius:14px;background:#fff;font-size:14px;margin-bottom:10px;color:var(--ink)}
+.btn{background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600}
+.btn.pink{background:var(--pink)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #f3d3df}.btn.block{width:100%;padding:13px;margin-top:8px}
+
+.wrap{max-width:760px;margin:auto;padding:16px}h1{font-size:20px;margin-bottom:4px}h2{font-size:15px;margin:18px 0 8px}
+.box{background:#fff;border-radius:18px;padding:14px;box-shadow:0 6px 18px rgba(224,113,154,.1);margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:linear-gradient(135deg,#fde4ee,#f1e8fc);border-radius:14px;padding:12px;font-size:12px}.stat b{display:block;font-size:17px}
+.li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #f8e3ec;font-size:13px}.li small{opacity:.65;display:block}
+.acts{display:flex;gap:6px;flex-shrink:0}.acts button{padding:6px 10px;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{font-size:12px;display:flex;gap:6px;align-items:center;margin-bottom:8px}label input{width:auto;margin:0}
+.tag{font-size:11px;border-radius:999px;padding:2px 8px;background:#e6f7ec}.tag.p{background:#fff1d6}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><div class="wrap" id="app"></div>
+<script>
+const CFG={
+ supabaseUrl:"https://xupkglwknzuuamqgcgiw.supabase.co",
+ supabaseKey:"sb_publishable_fpmgx4QcjBhbCG1Pm04HEw_lC_vPZ9d",
+ whatsapp:"2347025993775",
+ paystackKey:"pk_test_placeholder",   // add her pk_ key later; Paystack button stays hidden until then
+ opay:{bank:"OPay",name:"Dupe Munirat Afolayan",number:"7025993775"}
+};
+const CATS=["Fashion","Jewelry & Accessories","Beauty & Skincare","Tech & Gadgets","Aesthetic Home"];
+const EMO={"Beauty & Skincare": "💄", "Jewelry & Accessories": "💎", "Tech & Gadgets": "🎧", "Aesthetic Home": "🏡", "Fashion": "👗"};
+const sb=supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+const $=s=>document.querySelector(s);
+const ngn=n=>"₦"+Number(n||0).toLocaleString("en-NG");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+let P=[],O=[],editing=null,fileObj=null,sq="";
+async function boot(){const {data}=await sb.auth.getSession();data.session?dash():loginView()}
+function loginView(){$("#app").innerHTML=`<div class="box" style="margin-top:60px"><h1>El Aesthetics NG</h1><p style="font-size:13px;margin-bottom:12px">Admin login</p><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button class="btn block pink" onclick="login()">Log in</button></div>`}
+async function login(){const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});if(error)alert("Login failed: "+error.message);else dash()}
+async function logout(){await sb.auth.signOut();loginView()}
+async function fetchAll(){const a=await sb.from("products").select("*").order("created_at",{ascending:false});const b=await sb.from("orders").select("*").order("created_at",{ascending:false});
+ if(a.error||b.error){alert("Could not load data. Make sure setup.sql was run and you are using the admin email.");return false}P=a.data;O=b.data;return true}
+const sumSince=d=>O.filter(o=>o.status=="paid"&&new Date(o.created_at)>=d).reduce((a,o)=>a+o.total,0);
+async function dash(){if(!await fetchAll())return;
+ const n=new Date(),day=new Date(n.getFullYear(),n.getMonth(),n.getDate()),wk=new Date(day);wk.setDate(day.getDate()-day.getDay());
+ const mo=new Date(n.getFullYear(),n.getMonth(),1),yr=new Date(n.getFullYear(),0,1);
+ const q=sq.toLowerCase();
+ $("#app").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h1>El Aesthetics NG admin</h1><button class="btn ghost" onclick="logout()">Log out</button></div>
+ <h2>Sales (paid orders)</h2><div class="stats"><div class="stat">Today<b>${ngn(sumSince(day))}</b></div><div class="stat">This week<b>${ngn(sumSince(wk))}</b></div><div class="stat">This month<b>${ngn(sumSince(mo))}</b></div><div class="stat">This year<b>${ngn(sumSince(yr))}</b></div></div>
+ <h2>Add a sale made outside the website (₦)</h2><div class="box"><div class="two"><input id="sa" type="number" placeholder="Amount"><select id="sm"><option>In person</option><option>OPay transfer</option><option>WhatsApp</option></select></div><button class="btn pink" onclick="addSale()">Add sale</button></div>
+ <h2>Orders</h2><div class="box">${O.map(o=>`<div class="li"><div><b>${esc(o.id)}</b> · ${ngn(o.total)} <span class="tag ${o.status=='paid'?'':'p'}">${esc(o.status)}</span><small>${esc(o.customer||"")} ${esc(o.phone||"")} · ${esc(o.method)} · ${new Date(o.created_at).toLocaleDateString("en-GB")}</small><small>${esc(o.address||"")}</small><small>${(o.items||[]).map(i=>esc(i.name)+" x"+i.q).join(", ")}</small></div><div class="acts"><button class="btn" onclick="tog('${esc(o.id)}','${o.status}')">${o.status=='paid'?'Undo':'Mark paid'}</button><button class="btn ghost" onclick="delO('${esc(o.id)}')">Delete</button></div></div>`).join("")||"No orders yet."}</div>
+ <h2>${editing?"Edit product":"Add product"}</h2><div class="box" id="form"></div>
+ <h2>Products (${P.length})</h2><input id="sq" placeholder="Search products" value="${esc(sq)}" oninput="sq=this.value;renderList()"><div class="box" id="plist"></div>`;formView();renderList()}
+function renderList(){const q=sq.toLowerCase();$("#plist").innerHTML=P.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<div class="li"><div>${esc(p.name)} · ${ngn(p.price)}<small>${esc(p.category)}${p.sold_out?" · sold out":""}${p.visible===false?" · hidden":""}</small></div><div class="acts"><button class="btn" onclick="edit('${p.id}')">Edit</button><button class="btn ghost" onclick="delP('${p.id}')">Delete</button></div></div>`).join("")}
+function formView(){const p=editing?P.find(x=>x.id==editing):{name:"",category:CATS[0],price:"",colors:[],sizes:[],featured:false,visible:true,sold_out:false};fileObj=null;
+ $("#form").innerHTML=`<input id="fn" placeholder="Name" value="${esc(p.name)}"><select id="fc">${CATS.map(c=>`<option ${c==p.category?"selected":""}>${c}</option>`).join("")}</select><input id="fp" type="number" placeholder="Price (₦)" value="${p.price}">
+ <input type="file" accept="image/*" onchange="fileObj=this.files[0]"><input id="fcol" placeholder="Colours, like Pink:#f29ab6, Black:#000000" value="${esc((p.colors||[]).map(c=>c.name+":"+c.hex).join(", "))}"><input id="fs" placeholder="Sizes, like 37, 38, 39" value="${esc((p.sizes||[]).join(", "))}">
+ <label><input type="checkbox" id="ff" ${p.featured?"checked":""}>Featured</label><label><input type="checkbox" id="fsh" ${p.visible!==false?"checked":""}>Show in shop</label><label><input type="checkbox" id="fso" ${p.sold_out?"checked":""}>Sold out</label>
+ <button class="btn pink" id="sv" onclick="saveP()">Save product</button> <button class="btn ghost" onclick="editing=null;formView()">Clear</button>`}
+function shrink(f){return new Promise(r=>{const rd=new FileReader();rd.onload=e=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(r,"image/jpeg",.8)};im.src=e.target.result};rd.readAsDataURL(f)})}
+async function saveP(){const name=$("#fn").value.trim(),price=+$("#fp").value;if(!name||!price){alert("Name and price required");return}
+ $("#sv").textContent="Saving…";
+ const colors=$("#fcol").value.split(",").map(s=>s.trim()).filter(Boolean).map(s=>{const[a,b]=s.split(":");return{name:a.trim(),hex:(b||"#ccc").trim()}});
+ const o={name,category:$("#fc").value,price,colors,sizes:$("#fs").value.split(",").map(s=>s.trim()).filter(Boolean),featured:$("#ff").checked,visible:$("#fsh").checked,sold_out:$("#fso").checked};
+ if(fileObj){const blob=await shrink(fileObj);const path=Date.now()+".jpg";const up=await sb.storage.from("product-images").upload(path,blob,{contentType:"image/jpeg"});
+  if(up.error){alert("Photo upload failed: "+up.error.message);$("#sv").textContent="Save product";return}o.image_url=sb.storage.from("product-images").getPublicUrl(path).data.publicUrl}
+ const r=editing?await sb.from("products").update(o).eq("id",editing):await sb.from("products").insert(o);
+ if(r.error){alert("Save failed: "+r.error.message);$("#sv").textContent="Save product";return}editing=null;dash()}
+function edit(id){editing=id;formView();scrollTo(0,$("#form").offsetTop-60)}
+async function delP(id){if(confirm("Delete this product?")){await sb.from("products").delete().eq("id",id);dash()}}
+async function addSale(){const a=+$("#sa").value;if(!a)return;const {error}=await sb.from("orders").insert({id:"MAN-"+Date.now().toString().slice(-6),items:[],total:a,method:$("#sm").value,status:"paid"});if(error)alert(error.message);else dash()}
+async function tog(id,s){await sb.from("orders").update({status:s=="paid"?"pending":"paid"}).eq("id",id);dash()}
+async function delO(id){if(confirm("Delete order?")){await sb.from("orders").delete().eq("id",id);dash()}}
+boot();
+</script></body></html>

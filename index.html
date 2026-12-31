@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Aesthetics NG</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v1/inline.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--pink:#f29ab6;--deep:#e0719a;--cream:#fff8f3;--lav:#e9defa;--ink:#3b2a2f;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Poppins',system-ui,sans-serif;background:linear-gradient(180deg,var(--cream),#fdeef4);color:var(--ink);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0}
+input,select,textarea{font-family:inherit;width:100%;padding:11px 13px;border:1.5px solid #f3d3df;border-radius:14px;background:#fff;font-size:14px;margin-bottom:10px;color:var(--ink)}
+.btn{background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600}
+.btn.pink{background:var(--pink)}.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #f3d3df}.btn.block{width:100%;padding:13px;margin-top:8px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,243,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #f6dbe5}
+.logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffe1ea,#e9defa);display:grid;place-items:center;font-family:Georgia,serif;color:var(--deep);font-weight:700}
+header h1{font-size:16px;font-weight:600}
+.bag{position:relative;background:none;font-size:24px}.bag b{position:absolute;top:-4px;right:-6px;background:var(--pink);color:#fff;font-size:11px;border-radius:999px;padding:1px 6px}
+.hero{margin:14px;padding:30px 18px;border-radius:24px;text-align:center;background:linear-gradient(135deg,#fde4ee,#e9defa)}
+.hero h2{font-size:26px;line-height:1.25}.hero p{margin:8px 0 16px;font-size:13px;opacity:.75}
+.search{margin:0 14px}.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;scrollbar-width:none}
+.pill{white-space:nowrap;background:#fff;border:1.5px solid #f3d3df;border-radius:999px;padding:7px 14px;font-size:12.5px}.pill.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 14px 90px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);max-width:1000px;margin:auto}}
+.card{background:var(--card);border-radius:20px;padding:10px;box-shadow:0 6px 18px rgba(224,113,154,.12);display:flex;flex-direction:column}
+.ph{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#ffe9f1,#efe6fb);display:grid;place-items:center;font-size:44px;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}.sold{position:absolute;inset:0;background:rgba(255,255,255,.7);display:grid;place-items:center;font-weight:600;font-size:13px}
+.card h3{font-size:13px;font-weight:500;margin:8px 2px 4px;min-height:34px}.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.price{font-weight:700;font-size:14px}.add{background:var(--ink);color:#fff;border-radius:999px;padding:7px 11px;font-size:11.5px}.add:disabled{opacity:.4}
+.sw{display:flex;gap:4px;margin:0 2px 6px}.sw i{width:11px;height:11px;border-radius:50%;border:1px solid #0002}
+.over{position:fixed;inset:0;background:#0006;z-index:40;display:none}.over.on{display:block}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--cream);z-index:50;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}.dh{padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:600}.db{flex:1;overflow:auto;padding:0 16px 16px}
+.item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin-bottom:8px;font-size:13px}.item .t{flex:1}
+.qty{display:flex;gap:8px;align-items:center}.qty button{width:26px;height:26px;border-radius:50%;background:#fde4ee}
+.sum{padding:14px 16px;border-top:1px solid #f6dbe5;background:#fff}.tot{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.note{font-size:12px;background:#fff;border-radius:12px;padding:10px;margin:6px 0;line-height:1.5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:99;display:none}
+footer{text-align:center;padding:20px;font-size:12px;opacity:.6}footer a{color:inherit}
+</style></head><body>
+<header><div style="display:flex;gap:10px;align-items:center"><div class="logo">EA</div><h1>El Aesthetics NG</h1></div><button class="bag" onclick="openCart()">🛍️<b id="cnt">0</b></button></header>
+<section class="hero"><h2>Cute things.<br>Pretty moments. ♡</h2><p>Fashion, jewelry, beauty &amp; aesthetic finds delivered to you.</p><button class="btn pink" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop New Arrivals →</button></section>
+<div class="search" id="shop"><input id="q" placeholder="🔍  Search products" oninput="render()"></div>
+<div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+<footer>© El Aesthetics NG · <a href="admin.html">Admin</a></footer>
+<div class="over" id="over" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer"><div class="dh"><span id="dtitle">Your cart</span><button class="btn ghost" onclick="closeCart()">✕</button></div>
+<div class="db" id="db"></div><div class="sum" id="sum"></div></aside><div class="toast" id="toast"></div>
+<script>
+const CFG={
+ supabaseUrl:"https://xupkglwknzuuamqgcgiw.supabase.co",
+ supabaseKey:"sb_publishable_fpmgx4QcjBhbCG1Pm04HEw_lC_vPZ9d",
+ whatsapp:"2347025993775",
+ paystackKey:"pk_test_placeholder",   // add her pk_ key later; Paystack button stays hidden until then
+ opay:{bank:"OPay",name:"Dupe Munirat Afolayan",number:"7025993775"}
+};
+const CATS=["Fashion","Jewelry & Accessories","Beauty & Skincare","Tech & Gadgets","Aesthetic Home"];
+const EMO={"Beauty & Skincare": "💄", "Jewelry & Accessories": "💎", "Tech & Gadgets": "🎧", "Aesthetic Home": "🏡", "Fashion": "👗"};
+const sb=supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+const $=s=>document.querySelector(s);
+const ngn=n=>"₦"+Number(n||0).toLocaleString("en-NG");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+let all=[],cat="All",cart=load("ea_cart",[]),step="cart";
+const prods=()=>all;
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+async function init(){
+ $("#grid").innerHTML="<p style='grid-column:1/-1;text-align:center;padding:30px'>Loading…</p>";
+ const {data,error}=await sb.from("products").select("*").order("featured",{ascending:false}).order("created_at",{ascending:false});
+ if(error){$("#grid").innerHTML="<p style='grid-column:1/-1;text-align:center;padding:30px'>Could not load products.<br><small style='opacity:.7'>Reason: "+esc(error.message||error.code||'unknown')+" ("+esc(error.code||'')+")</small></p>";console.error(error);return}
+ all=data;render()}
+function render(){
+ $("#cats").innerHTML=["All",...CATS].map(c=>`<button class="pill ${c==cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
+ const q=$("#q").value.toLowerCase();
+ const list=all.filter(p=>(cat=="All"||p.category==cat)&&p.name.toLowerCase().includes(q));
+ $("#grid").innerHTML=list.map(p=>`<div class="card"><div class="ph">${p.image_url?`<img src="${esc(p.image_url)}" loading="lazy" alt="${esc(p.name)}">`:EMO[p.category]||"🎀"}${p.sold_out?'<div class="sold">Sold out</div>':''}</div>
+ <h3>${esc(p.name)}</h3>${(p.colors||[]).length?`<div class="sw">${p.colors.map(c=>`<i style="background:${esc(c.hex)}" title="${esc(c.name)}"></i>`).join("")}</div>`:""}
+ <div class="row"><span class="price">${ngn(p.price)}</span><button class="add" ${p.sold_out?"disabled":""} onclick="add('${p.id}')">Add to cart</button></div></div>`).join("")||"<p style='grid-column:1/-1;text-align:center;padding:30px'>No products found.</p>";
+ $("#cnt").textContent=cart.reduce((a,i)=>a+i.q,0)}
+function add(id){const p=all.find(x=>x.id==id);const i=cart.find(x=>x.id==id);i?i.q++:cart.push({id,name:p.name,price:p.price,q:1});save("ea_cart",cart);render();toast("Added to cart ♡")}
+function chg(id,d){const i=cart.find(x=>x.id==id);i.q+=d;if(i.q<=0)cart=cart.filter(x=>x.id!=id);save("ea_cart",cart);drawer()}
+const total=()=>cart.reduce((a,i)=>a+i.price*i.q,0);
+function openCart(){step="cart";drawer();$("#over").classList.add("on");$("#drawer").classList.add("on")}
+function closeCart(){$("#over").classList.remove("on");$("#drawer").classList.remove("on");render()}
+const hasPaystack=()=>!CFG.paystackKey.includes("placeholder");
+function drawer(){
+ if(step=="cart"){$("#dtitle").textContent="Your cart";
+  $("#db").innerHTML=cart.map(i=>`<div class="item"><div class="t"><b>${esc(i.name)}</b><br>${ngn(i.price)}</div><div class="qty"><button onclick="chg('${i.id}',-1)">−</button>${i.q}<button onclick="chg('${i.id}',1)">+</button></div></div>`).join("")||"<p style='text-align:center;padding:30px'>Your cart is empty 🛍️</p>";
+  $("#sum").innerHTML=cart.length?`<div class="tot"><span>Total</span><span>${ngn(total())}</span></div><button class="btn block" onclick="step='checkout';drawer()">Checkout</button>`:"";}
+ else{$("#dtitle").textContent="Checkout";
+  $("#db").innerHTML=`<input id="cn" placeholder="Full name"><input id="cp" type="tel" placeholder="Phone / WhatsApp number"><input id="ce" type="email" placeholder="Email (optional)"><textarea id="ca" rows="3" placeholder="Delivery address (house, area, city, state)"></textarea>
+  <div class="note"><b>Pay by OPay transfer</b><br>${esc(CFG.opay.bank)} · ${esc(CFG.opay.name)}<br><b>${esc(CFG.opay.number)}</b><br>Tap “Send Order to WhatsApp” and share your transfer receipt.</div>`;
+  $("#sum").innerHTML=`<div class="tot"><span>Total</span><span>${ngn(total())}</span></div>${hasPaystack()?'<button class="btn pink block" onclick="payPaystack()">Pay with Paystack</button>':''}<button class="btn block" onclick="sendWA()">Send Order to WhatsApp</button><button class="btn ghost block" onclick="step='cart';drawer()">← Back to cart</button>`}}
+function info(){const n=$("#cn").value.trim(),p=$("#cp").value.trim(),e=$("#ce").value.trim(),a=$("#ca").value.trim();
+ if(!n||!p||!a){toast("Please fill name, phone and address");return null}return{n,p,e,a}}
+async function record(c,method,ref){const id="EA-"+Date.now().toString().slice(-7);
+ const {error}=await sb.from("orders").insert({id,customer:c.n,phone:c.p,email:c.e,address:c.a,items:cart,total:total(),method,status:"pending",ref:ref||null});
+ if(error){toast("Could not save order. Try again.");return null}return id}
+function done(){cart=[];save("ea_cart",cart);step="cart";drawer();render()}
+async function sendWA(){const c=info();if(!c)return;const id=await record(c,"WhatsApp");if(!id)return;
+ const lines=cart.map(i=>`• ${i.name} x${i.q} = ${ngn(i.price*i.q)}`).join("\n");
+ const msg=`Hello El Aesthetics NG ♡\nOrder ${id}\n${lines}\nTotal: ${ngn(total())}\n\nName: ${c.n}\nPhone: ${c.p}\nAddress: ${c.a}\nPayment: OPay transfer`;
+ const u="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(msg);done();closeCart();if(!window.open(u,"_blank"))location.href=u}
+function payPaystack(){const c=info();if(!c)return;if(!c.e){toast("Email is needed for Paystack");return}
+ const ref="EA"+Date.now();
+ PaystackPop.setup({key:CFG.paystackKey,email:c.e,amount:total()*100,currency:"NGN",ref,
+  callback:r=>{record(c,"Paystack",r.reference).then(id=>{if(id){done();closeCart();alert("Thank you "+c.n+"! Order "+id+" received. We will confirm your payment shortly.")}})},
+  onClose:()=>toast("Payment window closed")}).openIframe()}
+init();
+</script></body></html>
